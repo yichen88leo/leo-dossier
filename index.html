@@ -541,7 +541,7 @@ body::after{
   letter-spacing:-.03em;
   color:var(--ink);
 }
-.bm-item span{
+.bm-item > span{
   display:block;
   font-size:11px;
   color:var(--ink-soft);
@@ -1380,9 +1380,423 @@ html:not(.ready) .intro-hide{opacity:0}
   .nonla-cursor{display:none !important}
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
+
+/* ==========================================================================
+   8-EFFECT INTERACTION LAYER
+   (Liquid Glass, Motion Spring/FLIP, NumberFlow, dnd-kit, Animate UI,
+    React Bits Ambient & Split Reveal, Magic UI Beam & Morph, Bézier)
+   ========================================================================== */
+
+/* 6. React Bits — Low-speed warm ambient drift background (clear & restrained) */
+.ambient-bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.ambient-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(88px);
+  opacity:.34;
+  will-change:transform;
+}
+.ambient-orb--1{
+  width:56vw;height:56vw;max-width:760px;max-height:760px;
+  top:-18%;left:-10%;
+  background:radial-gradient(circle, rgba(214,176,142,.62) 0%, rgba(246,241,236,0) 70%);
+  animation:orb-drift-1 26s ease-in-out infinite alternate;
+}
+.ambient-orb--2{
+  width:48vw;height:48vw;max-width:660px;max-height:660px;
+  bottom:-16%;right:-8%;
+  background:radial-gradient(circle, rgba(184,58,62,.20) 0%, rgba(246,241,236,0) 70%);
+  animation:orb-drift-2 31s ease-in-out infinite alternate;
+}
+.ambient-orb--3{
+  width:42vw;height:42vw;max-width:560px;max-height:560px;
+  top:34%;left:42%;
+  background:radial-gradient(circle, rgba(125,103,86,.18) 0%, rgba(246,241,236,0) 72%);
+  animation:orb-drift-3 36s ease-in-out infinite alternate;
+}
+@keyframes orb-drift-1{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(7vw,5vh,0) scale(1.12)}
+}
+@keyframes orb-drift-2{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-8vw,-6vh,0) scale(1.14)}
+}
+@keyframes orb-drift-3{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-5vw,7vh,0) scale(.92)}
+}
+
+/* 7. Magic UI — Top Chapter Shimmer Progress Beam */
+.magic-progress{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:2.5px;
+  z-index:90;
+  background:rgba(33,23,15,.06);
+  pointer-events:none;
+}
+.magic-progress-fill{
+  height:100%;
+  width:20%;
+  background:linear-gradient(90deg, var(--ink) 0%, var(--accent) 68%, #E08D5B 100%);
+  transition:width .85s cubic-bezier(.22,1,.36,1);
+  position:relative;
+  overflow:hidden;
+}
+.magic-progress-fill::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
+  transform:translateX(-100%);
+  animation:beam-shimmer 2.8s ease-in-out infinite;
+}
+@keyframes beam-shimmer{
+  0%{transform:translateX(-100%)}
+  55%,100%{transform:translateX(220%)}
+}
+
+/* 1. Liquid Glass — Specular rim refraction & pointer-tracking optical sheen */
+.top-nav, .lang-switch, .live-pill{
+  position:relative;
+  background:linear-gradient(135deg, rgba(255,253,250,.72) 0%, rgba(244,237,229,.52) 100%);
+  backdrop-filter:blur(18px) saturate(165%);
+  -webkit-backdrop-filter:blur(18px) saturate(165%);
+  border:1px solid rgba(255,255,255,.68);
+  box-shadow:
+    0 10px 30px rgba(33,23,15,.07),
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(33,23,15,.09);
+  overflow:hidden;
+}
+.top-nav::before, .lang-switch::before, .live-pill::before{
+  content:'';
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(120px circle at var(--lx, 50%) var(--ly, 50%), rgba(255,255,255,.68), transparent 70%);
+  opacity:0;
+  transition:opacity .35s ease;
+  z-index:0;
+}
+.top-nav:hover::before, .lang-switch:hover::before, .live-pill:hover::before{opacity:1}
+.top-nav > *, .lang-switch > *, .live-pill > *{position:relative;z-index:2}
+
+/* 2. Motion — Spring sliding active indicator capsule */
+.spring-track{position:relative}
+.spring-pill{
+  position:absolute;
+  top:0;left:0;
+  border-radius:999px;
+  background:var(--ink);
+  z-index:1;
+  pointer-events:none;
+  will-change:transform, width, height;
+  transition:
+    transform .52s cubic-bezier(.34,1.34,.64,1),
+    width .52s cubic-bezier(.34,1.34,.64,1),
+    height .42s cubic-bezier(.34,1.34,.64,1),
+    opacity .25s ease;
+  box-shadow:0 4px 14px rgba(33,23,15,.18);
+}
+.spring-track.has-spring > button.is-active{
+  background:transparent !important;
+  color:var(--bg) !important;
+}
+.spring-track > button{position:relative;z-index:2}
+/* Dark command card spring pill variant */
+.cmd-tabs.spring-track .spring-pill{
+  background:#F6F1EC;
+  box-shadow:0 4px 16px rgba(0,0,0,.28);
+}
+.cmd-tabs.spring-track.has-spring > button.is-active{
+  background:transparent !important;
+  color:#1B140E !important;
+}
+
+/* 3. NumberFlow — Vertical rolling odometer digits + aligned progress rings */
+.nf-wrap{
+  display:inline-flex;
+  align-items:baseline;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.nf-col{
+  display:inline-block;
+  height:1em;
+  overflow:hidden;
+  vertical-align:baseline;
+  position:relative;
+}
+.nf-strip{
+  display:flex;
+  flex-direction:column;
+  transform:translateY(0);
+  transition:transform .72s cubic-bezier(.16,1,.3,1);
+  will-change:transform;
+}
+.nf-strip i{
+  font-style:normal;
+  display:block;
+  height:1em;
+  line-height:1em;
+  text-align:center;
+}
+.nf-static{
+  display:inline-block;
+  line-height:1em;
+}
+
+/* Section 2 Language Circular Progress Rings (NumberFlow paired) */
+.lang-rings{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid rgba(246,241,236,.12);
+}
+.lang-ring-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  padding:10px 6px;
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(246,241,236,.08);
+  transition:border-color .25s ease, transform .25s var(--ease);
+}
+.lang-ring-card:hover{border-color:rgba(246,241,236,.24);transform:translateY(-2px)}
+.ring-svg-wrap{
+  position:relative;
+  width:58px;height:58px;
+  display:grid;place-items:center;
+}
+.ring-svg-wrap svg{
+  width:58px;height:58px;
+  transform:rotate(-90deg);
+}
+.ring-track{fill:none;stroke:rgba(246,241,236,.12);stroke-width:4}
+.ring-arc{
+  fill:none;
+  stroke:#F6F1EC;
+  stroke-width:4;
+  stroke-linecap:round;
+  transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1);
+}
+.ring-arc--accent{stroke:#E06C6F}
+.ring-val{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--tight);
+  font-size:13.5px;
+  font-weight:700;
+  color:#F6F1EC;
+  letter-spacing:-.02em;
+}
+.ring-val .nf-static{font-size:10px;opacity:.75;margin-left:1px}
+.ring-label{
+  font-size:11px;
+  font-weight:500;
+  color:rgba(246,241,236,.72);
+  text-align:center;
+  line-height:1.25;
+}
+
+/* 4. dnd-kit style Drag-to-Reorder on Section 3 Case Deck */
+.case-eyebrow-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.dnd-hint{
+  font-size:11px;
+  font-weight:500;
+  color:var(--ink-faint);
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  user-select:none;
+}
+.case-tile{
+  position:relative;
+  touch-action:pan-y;
+}
+.case-grip{
+  position:absolute;
+  top:7px;right:7px;
+  z-index:4;
+  width:22px;height:22px;
+  border-radius:6px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(246,241,236,.84);
+  backdrop-filter:blur(8px);
+  color:var(--ink);
+  font-size:11px;
+  letter-spacing:-1px;
+  opacity:.0;
+  transition:opacity .22s ease, transform .22s var(--ease), background .2s ease;
+  cursor:grab;
+  box-shadow:0 2px 8px rgba(33,23,15,.14);
+}
+.case-tile:hover .case-grip{opacity:1}
+.case-tile.is-dragging{
+  z-index:30;
+  cursor:grabbing;
+  box-shadow:0 24px 48px rgba(33,23,15,.22), 0 0 0 1.5px var(--ink);
+  transform:scale(1.03);
+  transition:box-shadow .2s ease;
+}
+.case-tile.is-dragging .case-grip{opacity:1;cursor:grabbing;background:var(--ink);color:var(--bg)}
+.case-tile.is-drop-target{
+  outline:1.5px dashed rgba(184,58,62,.55);
+  outline-offset:2px;
+}
+
+/* 5. Animate UI — Stateful Button (Idle -> Loading -> Done) */
+.s4-links{gap:8px !important;flex-wrap:wrap}
+.s4-links .ov-btn, .s4-links .anim-btn{
+  height:44px;
+  padding:0 15px;
+  font-size:13.5px;
+  gap:8px;
+}
+.anim-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:44px;
+  padding:0 15px;
+  border:1.5px solid var(--ink);
+  color:var(--ink);
+  background:rgba(255,252,248,.85);
+  font-family:var(--tight);
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  transition:
+    background .3s cubic-bezier(.34,1.34,.64,1),
+    color .25s ease,
+    border-color .3s ease,
+    transform .28s cubic-bezier(.34,1.34,.64,1);
+}
+.anim-btn:hover{transform:translateY(-1.5px);background:var(--ink);color:var(--bg)}
+.anim-btn:active{transform:scale(.96)}
+.anim-btn.is-loading{
+  background:var(--ink);
+  color:var(--bg);
+  pointer-events:none;
+}
+.anim-btn.is-done{
+  background:var(--emerald);
+  border-color:var(--emerald);
+  color:#fff;
+  transform:scale(1.02);
+}
+.anim-btn-icon{
+  width:16px;height:16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.anim-spinner{
+  width:14px;height:14px;
+  border:2px solid rgba(246,241,236,.32);
+  border-top-color:#F6F1EC;
+  border-radius:50%;
+  animation:spin-360 .65s linear infinite;
+}
+@keyframes spin-360{to{transform:rotate(360deg)}}
+
+/* 6. React Bits — Masked Word/Char Stagger Reveal */
+.rb-word-mask{
+  display:inline-block;
+  overflow:hidden;
+  vertical-align:bottom;
+}
+.rb-word-inner{
+  display:inline-block;
+  will-change:transform, opacity;
+}
+
+/* 7. Magic UI — Subtle Border Beam on Section 2 Command Plate & Morph Copy */
+.cmd-card{
+  position:relative;
+  overflow:hidden;
+}
+.cmd-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  padding:1.25px;
+  border-radius:inherit;
+  background:conic-gradient(from var(--beam-a, 0deg), transparent 0deg, transparent 275deg, rgba(224,141,91,.78) 320deg, rgba(246,241,236,.95) 352deg, transparent 360deg);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+  opacity:.55;
+  animation:cmd-beam 7.5s linear infinite;
+}
+@property --beam-a{
+  syntax:'<angle>';
+  inherits:false;
+  initial-value:0deg;
+}
+@keyframes cmd-beam{
+  to{--beam-a:360deg}
+}
+.copy-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  transition:background .25s ease, color .25s ease, transform .35s cubic-bezier(.34,1.5,.64,1);
+}
+.contact-chip.is-copied .copy-tag{
+  background:var(--emerald);
+  color:#fff;
+  transform:scale(1.06);
+}
+.copy-ico{width:12px;height:12px;flex-shrink:0}
+.copy-check path{
+  stroke-dasharray:22;
+  stroke-dashoffset:22;
+  animation:draw-check .38s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes draw-check{to{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+
+<!-- 6. React Bits — Low-speed Warm Editorial Ambient Canvas -->
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-orb ambient-orb--1"></div>
+  <div class="ambient-orb ambient-orb--2"></div>
+  <div class="ambient-orb ambient-orb--3"></div>
+</div>
+
+<!-- 7. Magic UI — Top Chapter Shimmer Progress Beam -->
+<div class="magic-progress" aria-hidden="true">
+  <div class="magic-progress-fill" id="magicProgressFill"></div>
+</div>
 
 <!-- Persistent Editorial Top Bar -->
 <header class="top-bar intro-hide ui0">
@@ -1396,10 +1810,10 @@ html:not(.ready) .intro-hide{opacity:0}
     <span>LEO WANG</span>
   </button>
 
-  <nav class="top-nav" id="topNav" aria-label="Chapter Navigation"></nav>
+  <nav class="top-nav spring-track" id="topNav" aria-label="Chapter Navigation"></nav>
 
   <div class="top-right">
-    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language Switcher">
+    <div class="lang-switch spring-track" id="langSwitch" role="group" aria-label="Language Switcher">
       <button type="button" data-lang="cn" class="is-active">中文</button>
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="vi">VI</button>
@@ -1503,7 +1917,7 @@ html:not(.ready) .intro-hide{opacity:0}
       <h2 class="s1-headline" id="s1Headline"></h2>
       <p class="s1-copy" id="s1Copy"></p>
 
-      <div class="brand-tabs" id="brandTabs"></div>
+      <div class="brand-tabs spring-track" id="brandTabs"></div>
 
       <div class="brand-stage-card">
         <p id="brandStory" style="font-size:13px;line-height:1.6;color:#382B21"></p>
@@ -1534,7 +1948,7 @@ html:not(.ready) .intro-hide{opacity:0}
     <div class="cmd-plate">
       <div class="cmd-card">
         <div class="cmd-head">
-          <div class="cmd-tabs" id="cmdTabs">
+          <div class="cmd-tabs spring-track" id="cmdTabs">
             <button type="button" class="cmd-tab is-active" data-cmd="funnel" id="cmdTabFunnel"></button>
             <button type="button" class="cmd-tab" data-cmd="stack" id="cmdTabStack"></button>
           </div>
@@ -1554,13 +1968,16 @@ html:not(.ready) .intro-hide{opacity:0}
     <div class="s3-grid">
       <div class="dossier-col">
         <div class="sec-eyebrow" id="s3ExpEyebrow"></div>
-        <div class="role-pills" id="rolePills"></div>
+        <div class="role-pills spring-track" id="rolePills"></div>
         <div class="role-sheet" id="roleSheet"></div>
       </div>
 
       <div class="dossier-col">
-        <div class="sec-eyebrow" id="s3CaseEyebrow"></div>
-        <div class="case-filters" id="caseFilters"></div>
+        <div class="case-eyebrow-row">
+          <div class="sec-eyebrow" id="s3CaseEyebrow" style="margin-bottom:0"></div>
+          <span class="dnd-hint" id="dndHint">⋮⋮ 拖拽排序 · 点击看图</span>
+        </div>
+        <div class="case-filters spring-track" id="caseFilters" style="margin-top:10px"></div>
         <div class="case-deck" id="caseDeck"></div>
       </div>
     </div>
@@ -1584,6 +2001,12 @@ html:not(.ready) .intro-hide{opacity:0}
           <span id="s4EmailBtn"></span>
           <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
         </a>
+        <button type="button" class="anim-btn" id="copyAllBtn">
+          <span class="anim-btn-icon" id="copyAllIcon">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3.5 11H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6.5A1.5 1.5 0 0 1 11 3v.5"/></svg>
+          </span>
+          <span id="copyAllTxt">一键复制联系卡片</span>
+        </button>
         <a class="ov-btn" href="https://www.linkedin.com/in/yichen-wang-2b59a9306" target="_blank" rel="noopener noreferrer">
           <span>LinkedIn</span>
           <svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -2047,8 +2470,137 @@ function renderAllText(){
     'Hiện đang làm việc tại Hà Nội (GMT+7), sẵn sàng cho các vị trí Digital Marketing & Tăng trưởng quốc tế. Nhấn vào thẻ để sao chép nhanh:'
   );
   $('#s4EmailBtn').textContent = t('发送邮件沟通', 'Send Email', 'Gửi Email');
+  const dndH = $('#dndHint');
+  if (dndH) dndH.textContent = t('⋮⋮ 拖拽排序 · 点击看图', '⋮⋮ Drag to reorder · Click to view', '⋮⋮ Kéo để sắp xếp · Nhấn xem ảnh');
+  const caTxt = $('#copyAllTxt');
+  if (caTxt && !$('#copyAllBtn')?.classList.contains('is-done')) {
+    caTxt.textContent = t('一键复制联系卡片', 'Copy All Contacts', 'Sao chép tất cả');
+  }
   renderContacts();
+  requestAnimationFrame(syncAllSpringPills);
 }
+
+/* ==========================================================================
+   2B. 8-EFFECT MICRO-INTERACTION ENGINES
+   (NumberFlow, Motion Spring Pill & FLIP, dnd-kit Reorder, Animate UI,
+    React Bits Split Reveal, Liquid Glass Pointer Sheen, Bézier Easing)
+   ========================================================================== */
+
+// 8. Bézier Easing — exact Newton-Raphson cubic-bezier solver (gre/bezier-easing)
+function bezierEasing(mX1, mY1, mX2, mY2){
+  const A = (a1, a2) => 1 - 3*a2 + 3*a1;
+  const B = (a1, a2) => 3*a2 - 6*a1;
+  const C = a1 => 3*a1;
+  const calc = (t, a1, a2) => ((A(a1,a2)*t + B(a1,a2))*t + C(a1))*t;
+  const slope = (t, a1, a2) => 3*A(a1,a2)*t*t + 2*B(a1,a2)*t + C(a1);
+  return x => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 6; i++){
+      const s = slope(t, mX1, mX2);
+      if (Math.abs(s) < 1e-6) break;
+      t -= (calc(t, mX1, mX2) - x) / s;
+    }
+    return calc(Math.max(0, Math.min(1, t)), mY1, mY2);
+  };
+}
+
+// 3. NumberFlow — Vertical rolling odometer digits with baseline-aligned suffixes
+function renderNumberFlow(el, str, animateFromZero = false){
+  if (!el) return;
+  const chars = [...String(str)];
+  el.innerHTML = `<span class="nf-wrap">${chars.map(ch => {
+    if (ch >= '0' && ch <= '9'){
+      const d = +ch;
+      const start = animateFromZero ? 0 : (d + 7) % 10;
+      return `<span class="nf-col"><span class="nf-strip" data-target="${d}" style="transform:translateY(${-start}em)">${
+        [0,1,2,3,4,5,6,7,8,9].map(n => `<i>${n}</i>`).join('')
+      }</span></span>`;
+    }
+    return `<span class="nf-static">${ch}</span>`;
+  }).join('')}</span>`;
+  if (RM){
+    el.querySelectorAll('.nf-strip').forEach(s => { s.style.transform = `translateY(${-s.dataset.target}em)`; });
+    return;
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    el.querySelectorAll('.nf-strip').forEach((s, i) => {
+      s.style.transitionDelay = `${i * 45}ms`;
+      s.style.transform = `translateY(${-s.dataset.target}em)`;
+    });
+  }));
+}
+
+// 2. Motion — Spring sliding active pill indicator (layoutId style)
+function syncSpringPill(trackEl){
+  if (!trackEl) return;
+  const active = trackEl.querySelector('button.is-active');
+  if (!active) return;
+  let pill = trackEl.querySelector(':scope > .spring-pill');
+  if (!pill){
+    pill = document.createElement('span');
+    pill.className = 'spring-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    trackEl.prepend(pill);
+    trackEl.classList.add('has-spring');
+  }
+  pill.style.width = `${active.offsetWidth}px`;
+  pill.style.height = `${active.offsetHeight}px`;
+  pill.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+}
+function syncAllSpringPills(){
+  $$('.spring-track').forEach(syncSpringPill);
+}
+
+// 2. Motion — FLIP layout transition helper (First -> Last -> Invert -> Play)
+function flipAnimate(container, selector, mutateFn, skipEl = null){
+  if (!container || RM){ mutateFn(); return; }
+  const before = new Map();
+  container.querySelectorAll(selector).forEach(el => {
+    const key = el.dataset.openCase || el.dataset.bi || el.textContent;
+    before.set(key, el.getBoundingClientRect());
+  });
+  mutateFn();
+  container.querySelectorAll(selector).forEach(el => {
+    if (el === skipEl) return;
+    const key = el.dataset.openCase || el.dataset.bi || el.textContent;
+    const prev = before.get(key);
+    const next = el.getBoundingClientRect();
+    if (!prev){
+      el.animate([{opacity:0,transform:'scale(.92) translateY(10px)'},{opacity:1,transform:'none'}], {duration:380, easing:'cubic-bezier(.22,1,.36,1)'});
+      return;
+    }
+    const dx = prev.left - next.left;
+    const dy = prev.top - next.top;
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5){
+      el.getAnimations().forEach(a => a.cancel());
+      el.animate([{transform:`translate3d(${dx}px,${dy}px,0)`},{transform:'none'}], {duration:420, easing:'cubic-bezier(.22,1,.36,1)'});
+    }
+  });
+}
+
+// 6. React Bits — Subtle masked headline reveal on chapter enter
+function revealHeadline(el){
+  if (!el || RM) return;
+  el.getAnimations().forEach(a => a.cancel());
+  el.animate(
+    [{opacity:0, transform:'translateY(16px)', filter:'blur(4px)'}, {opacity:1, transform:'none', filter:'blur(0px)'}],
+    {duration:680, delay:220, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}
+  );
+}
+
+// 1. Liquid Glass — Pointer-tracking optical sheen on glass capsules
+$$('.top-nav, .lang-switch, .live-pill').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--lx', `${((e.clientX - r.left)/r.width*100).toFixed(1)}%`);
+    el.style.setProperty('--ly', `${((e.clientY - r.top)/r.height*100).toFixed(1)}%`);
+  }, { passive:true });
+});
+
+// 4. dnd-kit style custom case order state
+let caseOrder = CASES.map(c => c.id);
 
 function renderBrandSpotlight(){
   $('#brandTabs').innerHTML = BRANDS.map((b, i) =>
@@ -2064,13 +2616,16 @@ function renderBrandSpotlight(){
   $('#s1MainBadge').textContent = t('点击看实证图库 ↗', 'Inspect Gallery ↗', 'Xem chi tiết ↗');
   $('#s1MainPlate').dataset.case = cur.caseId;
   $('#brandStory').textContent = t(cur.storyCn, cur.storyEn, cur.storyVi);
-  $('#brandMetrics').innerHTML = cur.metrics.map(m =>
-    `<div class="bm-item"><strong>${m.v}</strong><span>${t(m.lCn,m.lEn,m.lVi)}</span></div>`
+  $('#brandMetrics').innerHTML = cur.metrics.map((m, mi) =>
+    `<div class="bm-item"><strong data-nf-metric="${mi}">${m.v}</strong><span>${t(m.lCn,m.lEn,m.lVi)}</span></div>`
   ).join('');
+  cur.metrics.forEach((m, mi) => renderNumberFlow($(`#brandMetrics [data-nf-metric="${mi}"]`), m.v));
+  requestAnimationFrame(() => syncSpringPill($('#brandTabs')));
 }
 
 function renderCmdBody(){
   $$('#cmdTabs button').forEach(b => b.classList.toggle('is-active', b.dataset.cmd === cmdTab));
+  requestAnimationFrame(() => syncSpringPill($('#cmdTabs')));
   if (cmdTab === 'funnel'){
     $('#cmdBody').innerHTML = `<div class="funnel-list">${FUNNEL.map((f,i) => `
       <button type="button" class="funnel-row ${i===activeFunnel?'is-active':''}" data-fi="${i}">
@@ -2094,15 +2649,32 @@ function renderCmdBody(){
     const proofBtn = $('#cmdProofBtn');
     if (proofBtn) proofBtn.addEventListener('click', () => openLightbox('egets-growth-board'));
   } else {
+    const langs = [
+      { label: t('中文 · 母语','Mandarin · Native','Tiếng Trung · Bản ngữ'), pct: 100, accent: false },
+      { label: t('英语 · CET-6 工作','English · Business','Tiếng Anh · Thương mại'), pct: 90, accent: false },
+      { label: t('越南语 · 业务沟通','Vietnamese · Working','Tiếng Việt · Công việc'), pct: 78, accent: true },
+    ];
+    const R = 24, CIRC = +(2 * Math.PI * R).toFixed(2);
     $('#cmdBody').innerHTML = `
       <div class="tools-grid">${TOOLS.map(tl => `
         <div class="tool-chip"><img src="${tl.l}" alt=""><span>${tl.n}</span></div>`).join('')}
       </div>
-      <div class="lang-meter-wrap">
-        <div class="lm-row"><span class="lm-label">${t('中文 · 母语','Mandarin · Native','Tiếng Trung · Bản ngữ')}</span><div class="lm-track"><div class="lm-fill" style="width:100%"></div></div><span>100%</span></div>
-        <div class="lm-row"><span class="lm-label">${t('英语 · CET-6 工作','English · Business','Tiếng Anh · Thương mại')}</span><div class="lm-track"><div class="lm-fill" style="width:90%"></div></div><span>90%</span></div>
-        <div class="lm-row"><span class="lm-label">${t('越南语 · 业务沟通','Vietnamese · Working','Tiếng Việt · Công việc')}</span><div class="lm-track"><div class="lm-fill lm-fill--accent" style="width:78%"></div></div><span>78%</span></div>
+      <div class="lang-rings">${langs.map((lg, li) => `
+        <div class="lang-ring-card">
+          <div class="ring-svg-wrap">
+            <svg viewBox="0 0 58 58">
+              <circle class="ring-track" cx="29" cy="29" r="${R}"/>
+              <circle class="ring-arc ${lg.accent?'ring-arc--accent':''}" data-ring-target="${(CIRC*(1-lg.pct/100)).toFixed(2)}" cx="29" cy="29" r="${R}" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"/>
+            </svg>
+            <div class="ring-val" data-ring-nf="${li}">${lg.pct}%</div>
+          </div>
+          <span class="ring-label">${lg.label}</span>
+        </div>`).join('')}
       </div>`;
+    requestAnimationFrame(() => {
+      $$('#cmdBody .ring-arc').forEach(arc => { arc.style.strokeDashoffset = arc.dataset.ringTarget; });
+      langs.forEach((lg, li) => renderNumberFlow($(`#cmdBody [data-ring-nf="${li}"]`), `${lg.pct}%`, true));
+    });
   }
 }
 
@@ -2134,9 +2706,10 @@ function renderRoles(){
     </div>
     <div class="role-kpis">${r.kpis.map(k => `<span class="role-kpi">${k}</span>`).join('')}</div>
     <ul class="role-bullets">${bullets.map(b => `<li>${formatBullet(b)}</li>`).join('')}</ul>`;
+  requestAnimationFrame(() => syncSpringPill($('#rolePills')));
 }
 
-function renderCases(){
+function renderCases(useFlip = false){
   const filters = [
     { id:'all', cn:'全部 (8)', en:'All (8)', vi:'Tất cả (8)' },
     { id:'egets', cn:'E-GetS', en:'E-GetS', vi:'E-GetS' },
@@ -2148,22 +2721,98 @@ function renderCases(){
   ).join('');
   $$('#caseFilters button').forEach(b => b.addEventListener('click', () => {
     caseFilter = b.dataset.cf;
-    renderCases();
+    renderCases(true);
   }));
-  const list = caseFilter === 'all' ? CASES : CASES.filter(c => c.brand === caseFilter);
-  $('#caseDeck').innerHTML = list.map(c => `
-    <button type="button" class="case-tile" data-open-case="${c.id}">
-      <div class="case-thumb">
-        <img src="${c.gallery[0]}" alt="${c.titleEn}" loading="lazy">
-        <span class="case-badge">${c.cat}</span>
-      </div>
-      <div class="case-tile-body">
-        <strong>${t(c.titleCn,c.titleEn,c.titleVi)}</strong>
-        <span>${t(c.subCn,c.subEn,c.subVi)}</span>
-      </div>
-    </button>`).join('');
-  $$('#caseDeck .case-tile').forEach(btn => btn.addEventListener('click', () => openLightbox(btn.dataset.openCase)));
+  requestAnimationFrame(() => syncSpringPill($('#caseFilters')));
+
+  const ordered = caseOrder.map(id => CASES.find(c => c.id === id)).filter(Boolean);
+  const list = caseFilter === 'all' ? ordered : ordered.filter(c => c.brand === caseFilter);
+  const paintDeck = () => {
+    $('#caseDeck').innerHTML = list.map(c => `
+      <div class="case-tile" role="button" tabindex="0" data-open-case="${c.id}">
+        <span class="case-grip" title="${t('拖拽排序','Drag to reorder','Kéo để sắp xếp')}" aria-hidden="true">⋮⋮</span>
+        <div class="case-thumb">
+          <img src="${c.gallery[0]}" alt="${c.titleEn}" loading="lazy" draggable="false">
+          <span class="case-badge">${c.cat}</span>
+        </div>
+        <div class="case-tile-body">
+          <strong>${t(c.titleCn,c.titleEn,c.titleVi)}</strong>
+          <span>${t(c.subCn,c.subEn,c.subVi)}</span>
+        </div>
+      </div>`).join('');
+    bindCaseDeckInteractions();
+  };
+  if (useFlip) flipAnimate($('#caseDeck'), '.case-tile', paintDeck);
+  else paintDeck();
 }
+
+// 4. dnd-kit style pointer drag-to-reorder with live FLIP neighbor shifting
+function bindCaseDeckInteractions(){
+  const deck = $('#caseDeck');
+  if (!deck) return;
+  deck.querySelectorAll('.case-tile').forEach(tile => {
+    tile.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(tile.dataset.openCase); }
+    });
+    tile.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      let originX = e.clientX, originY = e.clientY;
+      let dragging = false;
+      const onMove = ev => {
+        const dx = ev.clientX - originX, dy = ev.clientY - originY;
+        if (!dragging && Math.hypot(dx, dy) > 7){
+          dragging = true;
+          tile.classList.add('is-dragging');
+        }
+        if (!dragging) return;
+        tile.style.transform = `translate3d(${dx}px,${dy}px,0) scale(1.03)`;
+        // Detect hovered sibling and FLIP-swap in real time
+        const siblings = [...deck.querySelectorAll('.case-tile')].filter(s => s !== tile);
+        for (const sib of siblings){
+          const r = sib.getBoundingClientRect();
+          if (ev.clientX > r.left + 8 && ev.clientX < r.right - 8 && ev.clientY > r.top + 8 && ev.clientY < r.bottom - 8){
+            const fromId = tile.dataset.openCase;
+            const toId = sib.dataset.openCase;
+            const fi = caseOrder.indexOf(fromId), ti = caseOrder.indexOf(toId);
+            if (fi !== -1 && ti !== -1 && fi !== ti){
+              const prevRect = tile.getBoundingClientRect();
+              flipAnimate(deck, '.case-tile', () => {
+                caseOrder.splice(fi, 1);
+                caseOrder.splice(ti, 0, fromId);
+                if (fi < ti) sib.after(tile);
+                else sib.before(tile);
+              }, tile);
+              const nextRect = tile.getBoundingClientRect();
+              originX += (nextRect.left - prevRect.left);
+              originY += (nextRect.top - prevRect.top);
+              tile.style.transform = `translate3d(${ev.clientX - originX}px,${ev.clientY - originY}px,0) scale(1.03)`;
+            }
+            break;
+          }
+        }
+      };
+      const onUp = () => {
+        removeEventListener('pointermove', onMove);
+        removeEventListener('pointerup', onUp);
+        removeEventListener('pointercancel', onUp);
+        if (dragging){
+          tile.classList.remove('is-dragging');
+          tile.style.transform = '';
+          tile.animate([{transform:'scale(1.03)'},{transform:'none'}], {duration:280, easing:'cubic-bezier(.34,1.4,.64,1)'});
+        } else {
+          openLightbox(tile.dataset.openCase);
+        }
+      };
+      addEventListener('pointermove', onMove);
+      addEventListener('pointerup', onUp);
+      addEventListener('pointercancel', onUp);
+    });
+  });
+}
+
+// 7. Magic UI — Morphing SVG copy icon -> animated checkmark
+const ICO_COPY = `<svg class="copy-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3.5 11H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6.5A1.5 1.5 0 0 1 11 3v.5"/></svg>`;
+const ICO_CHECK = `<svg class="copy-ico copy-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.5L6.5 11.8L13 4.8"/></svg>`;
 
 function renderContacts(){
   $('#contactGrid').innerHTML = CONTACTS.map(c => `
@@ -2172,17 +2821,41 @@ function renderContacts(){
         <small>${t(c.lCn,c.lEn,c.lVi)}</small>
         <strong>${c.val}</strong>
       </span>
-      <span class="copy-tag">${t('复制','Copy','Chép')}</span>
+      <span class="copy-tag">${ICO_COPY}<span>${t('复制','Copy','Chép')}</span></span>
     </button>`).join('');
   $$('#contactGrid .contact-chip').forEach(btn => btn.addEventListener('click', () => {
     navigator.clipboard?.writeText(btn.dataset.copy).catch(()=>{});
     btn.classList.add('is-copied');
-    btn.querySelector('.copy-tag').textContent = t('已复制 ✓','Copied ✓','Đã chép ✓');
+    btn.querySelector('.copy-tag').innerHTML = `${ICO_CHECK}<span>${t('已复制','Copied','Đã chép')}</span>`;
     setTimeout(() => {
       btn.classList.remove('is-copied');
-      btn.querySelector('.copy-tag').textContent = t('复制','Copy','Chép');
-    }, 1600);
+      btn.querySelector('.copy-tag').innerHTML = `${ICO_COPY}<span>${t('复制','Copy','Chép')}</span>`;
+    }, 1700);
   }));
+}
+
+// 5. Animate UI — Stateful Button (Idle -> Loading Spinner -> Emerald Checkmark Done)
+const copyAllBtn = $('#copyAllBtn');
+if (copyAllBtn){
+  copyAllBtn.addEventListener('click', () => {
+    if (copyAllBtn.classList.contains('is-loading') || copyAllBtn.classList.contains('is-done')) return;
+    const summary = CONTACTS.map(c => `${c.lEn}: ${c.val}`).join('\n');
+    copyAllBtn.classList.add('is-loading');
+    $('#copyAllIcon').innerHTML = `<span class="anim-spinner"></span>`;
+    $('#copyAllTxt').textContent = t('正在打包联系卡片…', 'Packaging card…', 'Đang sao chép…');
+    navigator.clipboard?.writeText(summary).catch(()=>{});
+    setTimeout(() => {
+      copyAllBtn.classList.remove('is-loading');
+      copyAllBtn.classList.add('is-done');
+      $('#copyAllIcon').innerHTML = ICO_CHECK;
+      $('#copyAllTxt').textContent = t('已复制全部联系信息', 'All Contacts Copied', 'Đã sao chép tất cả');
+      setTimeout(() => {
+        copyAllBtn.classList.remove('is-done');
+        $('#copyAllIcon').innerHTML = ICO_COPY;
+        $('#copyAllTxt').textContent = t('一键复制联系卡片', 'Copy All Contacts', 'Sao chép tất cả');
+      }, 1900);
+    }, 420);
+  });
 }
 
 /* ==========================================================================
@@ -2349,6 +3022,7 @@ function layout(){
   $$('.line-art svg').forEach(svg => svg.style.strokeWidth = '1.45px');
   Object.values(words).forEach(splitWord);
   renderTrack();
+  requestAnimationFrame(syncAllSpringPills);
 }
 
 /* ==========================================================================
@@ -2356,8 +3030,9 @@ function layout(){
    ========================================================================== */
 const N = secs.length;
 let pos = 0, idx = 0, anim = null, introDone = false;
-const DUR = 1350;
-const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+const DUR = 1280;
+// 8. Bézier Easing — tuned editorial start/deceleration curve (0.22, 1, 0.36, 1)
+const ease = bezierEasing(0.22, 1, 0.36, 1);
 
 function buildRail(){
   $('#chapterRail').innerHTML =
@@ -2370,6 +3045,8 @@ function updateActiveNav(){
   $$('#topNav button').forEach((b,i) => b.classList.toggle('is-active', i===idx));
   $$('#chapterRail .rail-dot').forEach((b,i) => b.classList.toggle('is-active', i===idx));
   const rn = $('#railNum'); if (rn) rn.textContent = `0${idx+1}/0${N}`;
+  const pf = $('#magicProgressFill'); if (pf) pf.style.width = `${((idx+1)/N)*100}%`;
+  requestAnimationFrame(() => syncSpringPill($('#topNav')));
 }
 
 function renderTrack(){
@@ -2406,28 +3083,31 @@ function jumpTo(to){
 }
 
 function onEnter(i, dir){
-  if (i === 1 && !RM && dir > 0){
-    const w = words.w1.el; w.getAnimations().forEach(a=>a.cancel());
-    w.animate([{transform:`translateY(${0.09*VH}px)`},{transform:'none'}], {duration:2000, delay:750, easing:'cubic-bezier(.2,.7,.3,1)', fill:'backwards'});
+  if (i === 1 && !RM){
+    if (dir > 0){
+      const w = words.w1.el; w.getAnimations().forEach(a=>a.cancel());
+      w.animate([{transform:`translateY(${0.09*VH}px)`},{transform:'none'}], {duration:2000, delay:750, easing:'cubic-bezier(.2,.7,.3,1)', fill:'backwards'});
+    }
+    revealHeadline($('#s1Headline'));
+    const cur = BRANDS[brandIdx];
+    if (cur) cur.metrics.forEach((m, mi) => renderNumberFlow($(`#brandMetrics [data-nf-metric="${mi}"]`), m.v, true));
+    requestAnimationFrame(() => syncSpringPill($('#brandTabs')));
   }
   if (i === 2 && !RM){
+    revealHeadline($('#s2Intro'));
     $$('#s2 .spec-bul').forEach((b,j) => {
       b.getAnimations().forEach(a=>a.cancel());
       b.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}], {duration:420, delay:760+j*90, easing:'cubic-bezier(.2,.7,.3,1)', fill:'backwards'});
     });
+    requestAnimationFrame(() => syncSpringPill($('#cmdTabs')));
+  }
+  if (i === 3){
+    requestAnimationFrame(() => { syncSpringPill($('#rolePills')); syncSpringPill($('#caseFilters')); });
   }
   if (i === 4){
+    revealHeadline($('#s4Head'));
     const el = $('#tick');
-    if (!el || RM) return;
-    let cur = 12;
-    const t0 = performance.now() + 300;
-    const tk = now => {
-      const p = Math.min(1, Math.max(0, (now - t0) / 700));
-      el.textContent = Math.round(cur + (4 - cur) * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(tk);
-    };
-    el.textContent = cur;
-    requestAnimationFrame(tk);
+    if (el && !RM) setTimeout(() => renderNumberFlow(el, '4', true), 260);
   }
 }
 
@@ -2498,6 +3178,11 @@ function intro(){
     lp.animate([{transform:`translateY(${-(r.bottom+50)}px)`},{transform:'none'}], {duration:820, delay:1450+j*170, easing:'cubic-bezier(.33,1,.68,1)', fill:'backwards'});
   });
   document.documentElement.classList.add('ready');
+  setTimeout(() => {
+    const hs = $('.hero-stat-big strong');
+    if (hs) renderNumberFlow(hs, '2.4×', true);
+    syncAllSpringPills();
+  }, 1720);
   setTimeout(() => { introDone = true; }, 2550);
 }
 
