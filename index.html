@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leo Wang 王一臣 — Overseas Growth &amp; Brand Dossier</title>
+<meta name="description" content="王一臣 Leo Wang — 海外数字营销与用户增长负责人。常驻东南亚，操盘 Google / Meta 投放、多国社媒矩阵、500+ 达人生态与 AI 自动化工作流。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1EC;
+  --bg-elev:#EFE8DF;
+  --bg-card:rgba(255,252,248,.78);
+  --ink:#21170F;
+  --ink-soft:#6B5B4E;
+  --ink-faint:rgba(33,23,15,.44);
+  --hair:rgba(33,23,15,.13);
+  --hair-strong:rgba(33,23,15,.28);
+  --accent:#B83A3E;
+  --emerald:#169C53;
+  --cord:#7D6756;
+  --sans:'Inter','Noto Sans SC','Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+  --tight:'Inter Tight','Noto Sans SC','Be Vietnam Pro',sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  height:100%;
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* Subtle archival cotton paper grain */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+  opacity:.035;
+  background-image:radial-gradient(rgba(33,23,15,.65) .6px, transparent .6px);
+  background-size:6px 6px;
+}
+
+/* ==========================================================================
+   Persistent Top Editorial Header & Right Chapter Progress Rail
+   ========================================================================== */
+.top-bar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:60;
+  height:68px;
+  padding:0 44px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  pointer-events:none;
+}
+.top-bar > *{pointer-events:auto}
+.brand-lockup{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--tight);
+  font-weight:800;
+  font-size:15px;
+  letter-spacing:-.03em;
+  color:var(--ink);
+  transition:opacity .25s ease;
+}
+.brand-lockup:hover{opacity:.72}
+.brand-badge{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.top-nav{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px;
+  border-radius:999px;
+  background:rgba(246,241,236,.78);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--hair);
+}
+.top-nav button{
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:500;
+  letter-spacing:-.01em;
+  color:var(--ink-soft);
+  transition:background .25s ease, color .25s ease;
+  white-space:nowrap;
+}
+.top-nav button:hover{color:var(--ink)}
+.top-nav button.is-active{
+  background:var(--ink);
+  color:var(--bg);
+}
+.top-right{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.lang-switch{
+  display:inline-flex;
+  align-items:center;
+  padding:3px;
+  border-radius:999px;
+  background:rgba(246,241,236,.78);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--hair);
+}
+.lang-switch button{
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--ink-soft);
+  transition:background .22s ease, color .22s ease;
+}
+.lang-switch button.is-active{
+  background:var(--ink);
+  color:var(--bg);
+}
+.live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(246,241,236,.78);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--hair);
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--ink-soft);
+  white-space:nowrap;
+}
+.live-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--emerald);
+  box-shadow:0 0 0 0 rgba(22,156,83,.5);
+  animation:pulse-dot 2.2s ease-out infinite;
+}
+@keyframes pulse-dot{
+  0%{box-shadow:0 0 0 0 rgba(22,156,83,.55)}
+  70%{box-shadow:0 0 0 6px rgba(22,156,83,0)}
+  100%{box-shadow:0 0 0 0 rgba(22,156,83,0)}
+}
+
+/* Right Chapter Progress Rail */
+.chapter-rail{
+  position:fixed;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:55;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.rail-dot{
+  width:10px;
+  height:10px;
+  border-radius:999px;
+  border:1.5px solid rgba(33,23,15,.32);
+  background:transparent;
+  transition:height .35s var(--ease), background .25s ease, border-color .25s ease;
+}
+.rail-dot:hover{border-color:var(--ink)}
+.rail-dot.is-active{
+  height:28px;
+  background:var(--ink);
+  border-color:var(--ink);
+}
+.rail-num{
+  font-family:var(--tight);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--ink-faint);
+  margin-top:4px;
+}
+
+/* ==========================================================================
+   Stage & Section Stepping
+   ========================================================================== */
+#stage{position:fixed;inset:0;overflow:hidden;z-index:1}
+#track{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.sec{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100lvh;
+  overflow:hidden;
+}
+
+/* Giant Ovra Strip-Masked Display Wordmarks */
+.giant{
+  position:absolute;
+  white-space:nowrap;
+  font-family:var(--tight);
+  font-weight:800;
+  letter-spacing:-.048em;
+  line-height:1.12;
+  color:var(--ink);
+  pointer-events:none;
+  user-select:none;
+  z-index:4;
+}
+.giant .strip{position:absolute;top:0;height:100%;overflow:hidden}
+.giant .strip span{position:absolute;top:0;display:block;will-change:transform}
+.giant .ghost{visibility:hidden;display:inline-block}
+
+/* Shared Ovra Architectural Button */
+.ov-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  height:48px;
+  padding:0 20px;
+  border:1.5px solid var(--ink);
+  color:var(--ink);
+  background:transparent;
+  font-family:var(--tight);
+  font-size:14.5px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  transition:background .28s var(--ease), color .28s var(--ease), transform .28s var(--ease);
+}
+.ov-btn:hover{
+  background:var(--ink);
+  color:var(--bg);
+  transform:translateY(-1.5px);
+}
+.ov-btn svg{width:15px;height:15px;flex-shrink:0;transition:transform .28s var(--ease)}
+.ov-btn:hover svg{transform:translateX(3px)}
+.ov-btn--solid{
+  background:var(--ink);
+  color:var(--bg);
+}
+.ov-btn--solid:hover{
+  background:#36271b;
+  color:var(--bg);
+}
+
+/* ==========================================================================
+   Suspended Gallery Plates (Ovra Hanging-Cord Signature)
+   ========================================================================== */
+.plate{
+  position:absolute;
+  border-radius:10px;
+  overflow:visible;
+  z-index:6;
+  will-change:transform;
+}
+.plate::before{
+  content:'';
+  position:absolute;
+  bottom:calc(100% - 1px);
+  left:50%;
+  width:1.5px;
+  height:2600px;
+  transform:translateX(-50%);
+  background:linear-gradient(to bottom, rgba(33,23,15,.12), var(--cord));
+  pointer-events:none;
+}
+.plate::after{
+  content:'';
+  position:absolute;
+  top:-5px;
+  left:50%;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  transform:translateX(-50%);
+  background:var(--bg);
+  border:1.5px solid var(--ink);
+  z-index:3;
+  pointer-events:none;
+}
+.plate-frame{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:10px;
+  overflow:hidden;
+  background:#e7dfd6;
+  border:1px solid rgba(33,23,15,.16);
+  box-shadow:0 22px 52px rgba(33,23,15,.14), 0 4px 12px rgba(33,23,15,.06);
+  transition:transform .42s var(--ease), box-shadow .42s var(--ease), border-color .3s ease;
+}
+.plate--clickable .plate-frame{cursor:pointer}
+.plate--clickable:hover .plate-frame{
+  transform:translateY(-4px) scale(1.018);
+  border-color:rgba(33,23,15,.44);
+  box-shadow:0 30px 64px rgba(33,23,15,.22), 0 8px 18px rgba(33,23,15,.08);
+}
+.plate-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .55s var(--ease);
+}
+.plate--clickable:hover .plate-frame img{transform:scale(1.04)}
+.plate-meta{
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:10px;
+  padding:7px 11px;
+  border-radius:7px;
+  background:rgba(33,23,15,.78);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:#F6F1EC;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11px;
+  font-weight:500;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .28s ease, transform .32s var(--ease);
+}
+.plate--clickable:hover .plate-meta,
+.plate--always-meta .plate-meta{
+  opacity:1;
+  transform:translateY(0);
+}
+.plate-meta strong{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate-meta span{font-family:var(--tight);font-size:10px;opacity:.78;white-space:nowrap}
+
+.plate--blur .plate-frame{
+  filter:blur(10px);
+  opacity:.72;
+  box-shadow:none;
+}
+.plate--blur::before{opacity:.42}
+.plate--blur::after{display:none}
+
+/* ==========================================================================
+   SECTION 0 — HERO
+   ========================================================================== */
+.hero-kicker{
+  position:absolute;
+  left:54px;
+  top:96px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--tight);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  z-index:5;
+}
+.hero-kicker::before{
+  content:'';
+  width:24px;
+  height:1.5px;
+  background:var(--accent);
+}
+.hero-stat-big{
+  position:absolute;
+  left:54px;
+  top:62%;
+  width:155px;
+  font-family:var(--tight);
+  font-weight:800;
+  font-size:34px;
+  letter-spacing:-.035em;
+  line-height:1;
+  z-index:5;
+}
+.hero-stat-big small{
+  display:block;
+  margin-top:8px;
+  font-family:var(--sans);
+  font-size:11.5px;
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:.01em;
+  color:var(--ink-soft);
+}
+.hero-copy{
+  position:absolute;
+  left:236px;
+  top:62%;
+  width:385px;
+  font-size:15.5px;
+  line-height:1.62;
+  color:var(--ink);
+  z-index:5;
+}
+.hero-actions{
+  position:absolute;
+  left:236px;
+  top:80%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  z-index:5;
+}
+.scroll-cue{
+  position:absolute;
+  left:54px;
+  bottom:26px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--tight);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  z-index:5;
+}
+.scroll-cue-line{
+  width:28px;
+  height:1px;
+  background:var(--ink-faint);
+}
+
+/* ==========================================================================
+   SECTION 1 — CONCEPT & 3-BRAND SPOTLIGHT
+   ========================================================================== */
+.s1-panel{
+  position:absolute;
+  left:53%;
+  top:14%;
+  width:41%;
+  max-width:540px;
+  z-index:8;
+}
+.sec-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--tight);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+.s1-headline{
+  font-family:var(--tight);
+  font-size:clamp(26px,2.4vw,36px);
+  font-weight:800;
+  letter-spacing:-.035em;
+  line-height:1.15;
+  margin-bottom:14px;
+}
+.s1-headline em{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:600;
+  font-size:1.12em;
+}
+.s1-copy{
+  font-size:14.5px;
+  line-height:1.68;
+  color:var(--ink-soft);
+  margin-bottom:20px;
+}
+.brand-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.brand-tab{
+  padding:8px 15px;
+  border-radius:999px;
+  border:1px solid var(--hair-strong);
+  font-family:var(--tight);
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink-soft);
+  background:rgba(255,252,248,.6);
+  transition:all .25s var(--ease);
+}
+.brand-tab:hover{border-color:var(--ink);color:var(--ink)}
+.brand-tab.is-active{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--bg);
+}
+.brand-stage-card{
+  padding:18px 20px;
+  border-radius:12px;
+  background:var(--bg-card);
+  border:1px solid var(--hair);
+  backdrop-filter:blur(10px);
+}
+.brand-metrics-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--hair);
+}
+.bm-item strong{
+  display:block;
+  font-family:var(--tight);
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.03em;
+  color:var(--ink);
+}
+.bm-item span{
+  display:block;
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+
+/* ==========================================================================
+   SECTION 2 — SPECS, SYSTEMS & AI COMMAND PLATE
+   ========================================================================== */
+.s2-left{
+  position:absolute;
+  left:54px;
+  top:13%;
+  width:46%;
+  max-width:620px;
+  z-index:8;
+}
+.s2-intro{
+  font-size:16px;
+  line-height:1.62;
+  color:var(--ink);
+  max-width:480px;
+  margin-bottom:22px;
+}
+.s2-specs-head{
+  font-family:var(--tight);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:28px 0 16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.s2-specs-head::after{
+  content:'';
+  flex:1;
+  height:1px;
+  background:var(--hair);
+}
+.specs-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px 16px;
+}
+.spec-bul{
+  position:relative;
+  padding-left:14px;
+}
+.spec-bul::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:7px;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--ink);
+}
+.spec-bul strong{
+  display:block;
+  font-family:var(--tight);
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:-.015em;
+  line-height:1.25;
+  margin-bottom:3px;
+}
+.spec-bul span{
+  display:block;
+  font-size:12px;
+  line-height:1.45;
+  color:var(--ink-soft);
+}
+
+/* Right Suspended Command Plate in Section 2 */
+.cmd-plate{
+  position:absolute;
+  right:58px;
+  top:13%;
+  width:41%;
+  max-width:560px;
+  height:74%;
+  max-height:600px;
+  z-index:8;
+}
+.cmd-plate::before{
+  content:'';
+  position:absolute;
+  bottom:100%;
+  left:50%;
+  width:1.5px;
+  height:2000px;
+  transform:translateX(-50%);
+  background:linear-gradient(to bottom, rgba(33,23,15,.1), var(--cord));
+}
+.cmd-plate::after{
+  content:'';
+  position:absolute;
+  top:-5px;
+  left:50%;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  transform:translateX(-50%);
+  background:var(--bg);
+  border:1.5px solid var(--ink);
+  z-index:4;
+}
+.cmd-card{
+  height:100%;
+  border-radius:14px;
+  background:#191410;
+  color:#F6F1EC;
+  border:1px solid rgba(33,23,15,.22);
+  box-shadow:0 26px 64px rgba(33,23,15,.18);
+  padding:20px 22px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.cmd-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(246,241,236,.12);
+}
+.cmd-tabs{display:flex;gap:6px}
+.cmd-tab{
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+  color:rgba(246,241,236,.62);
+  border:1px solid rgba(246,241,236,.14);
+  transition:all .22s ease;
+}
+.cmd-tab.is-active{
+  background:#F6F1EC;
+  color:#191410;
+  border-color:#F6F1EC;
+}
+.cmd-body{
+  flex:1;
+  margin-top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow-y:auto;
+}
+.funnel-list{display:flex;flex-direction:column;gap:8px}
+.funnel-row{
+  padding:10px 12px;
+  border-radius:9px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  text-align:left;
+  transition:background .22s ease, border-color .22s ease;
+}
+.funnel-row:hover,.funnel-row.is-active{
+  background:rgba(246,241,236,.11);
+  border-color:rgba(246,241,236,.28);
+}
+.funnel-row-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:600;
+}
+.funnel-row-top em{
+  font-style:normal;
+  font-family:var(--tight);
+  color:#E6B98A;
+  font-size:12px;
+}
+.funnel-row p{
+  font-size:11.5px;
+  line-height:1.45;
+  color:rgba(246,241,236,.72);
+  margin-top:4px;
+}
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.tool-chip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:8px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  font-size:11.5px;
+  font-weight:500;
+}
+.tool-chip img{width:16px;height:16px;object-fit:contain;border-radius:3px;background:#fff;padding:1.5px}
+.lang-meter-wrap{
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid rgba(246,241,236,.12);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.lm-row{display:flex;align-items:center;gap:10px;font-size:11.5px}
+.lm-label{width:128px;color:rgba(246,241,236,.78);flex-shrink:0}
+.lm-track{flex:1;height:5px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.lm-fill{height:100%;border-radius:999px;background:#F6F1EC}
+.lm-fill--accent{background:#D96B52}
+
+/* ==========================================================================
+   SECTION 3 — CAREER DOSSIER & VERIFIED CASE DECK
+   ========================================================================== */
+.s3-grid{
+  position:absolute;
+  left:54px;
+  right:58px;
+  top:11.5%;
+  bottom:15%;
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:28px;
+  z-index:8;
+}
+.dossier-col{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+.role-pills{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.role-pill{
+  padding:7px 13px;
+  border-radius:999px;
+  border:1px solid var(--hair-strong);
+  font-family:var(--tight);
+  font-size:12px;
+  font-weight:700;
+  color:var(--ink-soft);
+  background:rgba(255,252,248,.6);
+  transition:all .22s ease;
+}
+.role-pill.is-active{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--bg);
+}
+.role-sheet{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  padding:20px 22px;
+  border-radius:14px;
+  background:var(--bg-card);
+  border:1px solid var(--hair);
+  backdrop-filter:blur(10px);
+}
+.role-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--hair);
+}
+.role-head h3{
+  font-family:var(--tight);
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.025em;
+  line-height:1.2;
+}
+.role-head .role-sub{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:15px;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+.role-meta-right{
+  text-align:right;
+  font-size:11.5px;
+  color:var(--ink-soft);
+  white-space:nowrap;
+}
+.role-kpis{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:12px 0;
+}
+.role-kpi{
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--ink);
+  color:var(--bg);
+  font-family:var(--tight);
+  font-size:11px;
+  font-weight:700;
+}
+.role-bullets{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.role-bullets li{
+  position:relative;
+  padding-left:13px;
+  font-size:12.5px;
+  line-height:1.52;
+  color:#382B21;
+}
+.role-bullets li::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:7px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.role-bullets li strong{color:var(--ink);font-weight:650}
+
+/* Right Case Deck */
+.case-filters{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.case-filter{
+  padding:7px 13px;
+  border-radius:999px;
+  border:1px solid var(--hair-strong);
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-soft);
+  background:rgba(255,252,248,.6);
+  transition:all .22s ease;
+}
+.case-filter.is-active{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--bg);
+}
+.case-deck{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-auto-rows:max-content;
+  gap:12px;
+  padding-right:4px;
+}
+.case-tile{
+  border-radius:11px;
+  overflow:hidden;
+  background:var(--bg-card);
+  border:1px solid var(--hair);
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  transition:transform .28s var(--ease), border-color .25s ease, box-shadow .28s ease;
+}
+.case-tile:hover{
+  transform:translateY(-3px);
+  border-color:rgba(33,23,15,.42);
+  box-shadow:0 14px 28px rgba(33,23,15,.11);
+}
+.case-thumb{
+  aspect-ratio:16/10;
+  flex-shrink:0;
+  overflow:hidden;
+  background:#e6ddd4;
+  position:relative;
+}
+.case-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .45s var(--ease);
+}
+.case-tile:hover .case-thumb img{transform:scale(1.05)}
+.case-badge{
+  position:absolute;
+  top:8px;
+  left:8px;
+  padding:3px 8px;
+  border-radius:999px;
+  background:rgba(33,23,15,.78);
+  color:#F6F1EC;
+  font-size:10px;
+  font-weight:600;
+  backdrop-filter:blur(6px);
+}
+.case-tile-body{
+  padding:10px 12px 12px;
+}
+.case-tile-body strong{
+  display:block;
+  font-family:var(--tight);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--ink);
+}
+.case-tile-body span{
+  display:block;
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-top:3px;
+}
+
+/* ==========================================================================
+   SECTION 4 — CONNECT & SUSPENDED NON LA LINE-ART SCULPTURES
+   ========================================================================== */
+.s4-left{
+  position:absolute;
+  left:54px;
+  top:14%;
+  width:48%;
+  max-width:600px;
+  z-index:8;
+}
+.s4-head{
+  font-family:var(--tight);
+  font-size:clamp(30px,3.2vw,46px);
+  font-weight:800;
+  letter-spacing:-.04em;
+  line-height:1.08;
+  margin-bottom:14px;
+}
+.s4-sub{
+  font-size:14.5px;
+  line-height:1.6;
+  color:var(--ink-soft);
+  margin-bottom:22px;
+  max-width:480px;
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:18px;
+}
+.contact-chip{
+  padding:12px 14px;
+  border-radius:10px;
+  background:var(--bg-card);
+  border:1px solid var(--hair);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  text-align:left;
+  transition:border-color .22s ease, transform .22s var(--ease), background .22s ease;
+}
+.contact-chip:hover{
+  border-color:var(--ink);
+  background:#fffcf8;
+  transform:translateY(-1.5px);
+}
+.contact-chip small{
+  display:block;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.contact-chip strong{
+  display:block;
+  font-size:13px;
+  font-weight:650;
+  color:var(--ink);
+  margin-top:2px;
+}
+.copy-tag{
+  font-size:10.5px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:999px;
+  background:rgba(33,23,15,.08);
+  color:var(--ink);
+  white-space:nowrap;
+}
+.contact-chip.is-copied .copy-tag{
+  background:var(--emerald);
+  color:#fff;
+}
+.s4-links{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* Ovra Twin-Cord Line-Art Nón Lá Sculptures */
+.line-art{
+  position:absolute;
+  z-index:6;
+  pointer-events:none;
+  will-change:transform;
+}
+.line-art::before{
+  content:'';
+  position:absolute;
+  bottom:calc(100% - 1px);
+  left:50%;
+  width:7px;
+  height:2400px;
+  transform:translateX(-50%);
+  border-left:1.3px solid var(--ink);
+  border-right:1.3px solid var(--ink);
+  opacity:.72;
+}
+.line-art svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  display:block;
+}
+.line-art path,.line-art ellipse,.line-art line{
+  fill:none;
+  stroke:var(--ink);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* ==========================================================================
+   Editorial Lightbox Modal
+   ========================================================================== */
+.lb-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  background:rgba(24,18,13,.76);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .32s var(--ease);
+}
+.lb-backdrop.is-open{opacity:1;pointer-events:auto}
+.lb-modal{
+  width:min(1040px,100%);
+  max-height:88vh;
+  border-radius:16px;
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid var(--hair-strong);
+  box-shadow:0 36px 90px rgba(0,0,0,.38);
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  overflow:hidden;
+  transform:translateY(18px) scale(.97);
+  transition:transform .38s var(--ease);
+}
+.lb-backdrop.is-open .lb-modal{transform:none}
+.lb-media{
+  background:#191410;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+  position:relative;
+}
+.lb-stage{
+  flex:1;
+  min-height:280px;
+  max-height:56vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-radius:10px;
+  background:#0f0c0a;
+}
+.lb-stage img{
+  max-width:100%;
+  max-height:56vh;
+  object-fit:contain;
+  display:block;
+}
+.lb-thumbs{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.lb-thumb{
+  width:62px;
+  height:42px;
+  border-radius:6px;
+  overflow:hidden;
+  border:1.5px solid transparent;
+  opacity:.55;
+  transition:opacity .2s ease, border-color .2s ease;
+}
+.lb-thumb.is-active,.lb-thumb:hover{opacity:1;border-color:#F6F1EC}
+.lb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-info{
+  padding:26px 28px;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+}
+.lb-top-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+.lb-cat{
+  font-family:var(--tight);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.lb-close{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid var(--hair-strong);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  transition:background .2s ease, color .2s ease;
+}
+.lb-close:hover{background:var(--ink);color:var(--bg)}
+.lb-title{
+  font-family:var(--tight);
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.18;
+  margin-bottom:12px;
+}
+.lb-desc{
+  font-size:14px;
+  line-height:1.65;
+  color:var(--ink-soft);
+  margin-bottom:18px;
+}
+.lb-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+.lb-m{
+  padding:10px 12px;
+  border-radius:9px;
+  background:var(--bg-elev);
+  border:1px solid var(--hair);
+}
+.lb-m strong{display:block;font-family:var(--tight);font-size:17px;font-weight:800}
+.lb-m span{display:block;font-size:11px;color:var(--ink-soft);margin-top:2px}
+.lb-link-wrap{margin-top:auto}
+
+/* ==========================================================================
+   Custom Vietnamese Nón Lá Cursor (Desktop Fine-Pointer Only)
+   ========================================================================== */
+body.has-nonla-cursor, body.has-nonla-cursor *{cursor:none !important}
+.nonla-cursor{
+  position:fixed;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  pointer-events:none;
+  z-index:9999;
+  opacity:0;
+  transform:translate3d(-120px,-120px,0);
+  will-change:transform,opacity;
+  transition:opacity .2s ease;
+}
+.nonla-cursor.is-visible{opacity:1}
+.nonla-ring{
+  position:absolute;
+  top:-15px;
+  left:-15px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:1.25px solid rgba(184,58,62,.62);
+  background:rgba(184,58,62,.07);
+  transform:scale(.35);
+  opacity:0;
+  transition:transform .32s var(--ease), opacity .22s ease;
+}
+.nonla-cursor.is-hover .nonla-ring{transform:scale(1);opacity:1}
+.nonla-cursor.is-down .nonla-ring{transform:scale(.76);opacity:.9}
+.nonla-svg{
+  position:absolute;
+  top:-2px;
+  left:-15px;
+  display:block;
+  transform-origin:15px 2px;
+  transform:rotate(-28deg) scale(1);
+  filter:drop-shadow(0 2px 5px rgba(33,23,15,.3)) drop-shadow(0 0 1.2px rgba(255,255,255,.9));
+  transition:transform .26s var(--ease);
+}
+.nonla-cursor.is-hover .nonla-svg{transform:rotate(-16deg) scale(1.14)}
+.nonla-cursor.is-down .nonla-svg{transform:rotate(-22deg) scale(.88)}
+
+.cmd-proof{
+  margin-top:auto;
+  padding:10px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(246,241,236,.12);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  transition:background .22s ease, border-color .22s ease;
+}
+.cmd-proof:hover{
+  background:rgba(246,241,236,.11);
+  border-color:rgba(246,241,236,.32);
+}
+.cmd-proof img{
+  width:78px;
+  height:48px;
+  object-fit:cover;
+  border-radius:6px;
+  flex-shrink:0;
+}
+.cmd-proof strong{display:block;font-size:12px;font-weight:650;color:#F6F1EC}
+.cmd-proof span{display:block;font-size:11px;color:rgba(246,241,236,.64);margin-top:2px}
+
+/* Intro guard */
+html:not(.ready) .intro-hide{opacity:0}
+
+/* ==========================================================================
+   Responsive Portrait / Mobile (<= 920px)
+   ========================================================================== */
+@media (max-width:920px){
+  .top-bar{
+    padding:0 16px;
+    height:56px;
+    background:linear-gradient(to bottom, var(--bg) 72%, rgba(246,241,236,0));
+  }
+  .top-nav{display:none}
+  .live-pill{display:none}
+  .chapter-rail{
+    right:auto;
+    top:auto;
+    left:50%;
+    bottom:12px;
+    transform:translateX(-50%);
+    flex-direction:row;
+    gap:7px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(246,241,236,.88);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--hair);
+  }
+  .rail-dot{width:8px;height:8px}
+  .rail-dot.is-active{width:22px;height:8px}
+  .rail-num{margin-top:0;margin-left:4px;font-size:10px}
+
+  .hero-kicker{left:18px;top:64px;font-size:10px}
+  .hero-stat-big{left:18px;top:58%;width:auto;font-size:26px}
+  .hero-copy{left:18px;top:68%;width:calc(100% - 36px);font-size:13.5px;line-height:1.52}
+  .hero-actions{left:18px;top:82%;gap:10px}
+  .scroll-cue{display:none}
+
+  .s1-panel{left:18px;top:41%;width:calc(100% - 36px);max-width:none}
+  .s1-headline{font-size:21px;margin-bottom:8px}
+  .s1-copy{font-size:12.5px;line-height:1.5;margin-bottom:10px}
+  .brand-tabs{gap:5px;margin-bottom:10px}
+  .brand-tab{padding:5px 11px;font-size:11px}
+  .brand-stage-card{padding:12px 14px}
+  .bm-item strong{font-size:15px}
+
+  .s2-left{left:18px;top:64px;width:calc(100% - 36px);max-width:none}
+  .s2-intro{font-size:13px;margin-bottom:12px}
+  .s2-specs-head{margin:14px 0 10px}
+  .specs-grid{grid-template-columns:repeat(2,1fr);gap:10px 12px}
+  .spec-bul strong{font-size:12px}
+  .spec-bul span{font-size:11px}
+  .cmd-plate{left:18px;right:18px;top:55%;width:auto;height:36%;max-height:none}
+  .cmd-plate::before,.cmd-plate::after{display:none}
+  .cmd-card{padding:14px}
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+
+  .s3-grid{left:18px;right:18px;top:64px;bottom:52px;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:12px}
+  .role-sheet{padding:14px}
+  .role-head h3{font-size:15px}
+  .case-deck{grid-template-columns:repeat(2,1fr);gap:8px}
+
+  .s4-left{left:18px;top:12%;width:calc(100% - 36px)}
+  .s4-head{font-size:26px}
+  .s4-sub{font-size:13px;margin-bottom:14px}
+  .contact-grid{grid-template-columns:1fr;gap:8px}
+  .line-art{opacity:.22}
+
+  .lb-backdrop{padding:12px}
+  .lb-modal{grid-template-columns:1fr;max-height:92vh}
+  .lb-media{padding:14px}
+  .lb-stage{min-height:190px;max-height:34vh}
+  .lb-info{padding:18px}
+  .lb-title{font-size:19px}
+}
+@media (hover:none),(pointer:coarse){.nonla-cursor{display:none !important}}
+@media (prefers-reduced-motion:reduce){
+  html:not(.ready) .intro-hide{opacity:1}
+  .nonla-cursor{display:none !important}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Persistent Editorial Top Bar -->
+<header class="top-bar intro-hide ui0">
+  <button type="button" class="brand-lockup" id="brandHome" aria-label="Leo Wang Home">
+    <span class="brand-badge" aria-hidden="true">
+      <svg viewBox="0 0 28 28" width="16" height="16" fill="none">
+        <path d="M14 5.5L24.5 18.5C21.2 20.1 17.7 20.9 14 20.9C10.3 20.9 6.8 20.1 3.5 18.5L14 5.5Z" fill="#F6F1EC"/>
+        <path d="M10 19.8C11 22.7 12.4 24 14 24C15.6 24 17 22.7 18 19.8" stroke="#D84A4E" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span>LEO WANG</span>
+  </button>
+
+  <nav class="top-nav" id="topNav" aria-label="Chapter Navigation"></nav>
+
+  <div class="top-right">
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language Switcher">
+      <button type="button" data-lang="cn" class="is-active">中文</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="vi">VI</button>
+    </div>
+    <div class="live-pill">
+      <span class="live-dot"></span>
+      <span id="liveClock">GMT+7 · HANOI</span>
+    </div>
+  </div>
+</header>
+
+<!-- Right Chapter Progress Rail -->
+<aside class="chapter-rail intro-hide ui0" id="chapterRail" aria-label="Section Progress"></aside>
+
+<div id="stage">
+<div id="track">
+
+  <!-- ======================================================================
+       SECTION 0 — HERO (Ovra Strip-Word Intro + 4 Suspended Gallery Plates)
+       ====================================================================== -->
+  <section class="sec" id="s0" data-sec="0">
+    <div class="hero-kicker intro-hide ui0" id="heroKicker"></div>
+
+    <!-- 4 Suspended Gallery Plates (drop on cords during intro; exit 1.82x faster) -->
+    <div class="plate plate--clickable intro-hide" data-k="L1" data-case="egets-growth-board">
+      <div class="plate-frame">
+        <img src="./art/hanoi_heritage.webp" alt="Hanoi Base & Four-City SOP">
+        <div class="plate-meta"><strong>Hanoi Base · 4 Cities</strong><span>AI Growth SOP</span></div>
+      </div>
+    </div>
+    <div class="plate plate--clickable intro-hide" data-k="L4" data-case="fidovn-ip">
+      <div class="plate-frame">
+        <img src="./cases/fidovn_ip_story_board.webp" alt="Fidovn 3D Workplace IP">
+        <div class="plate-meta"><strong>@songsotnoicongso IP</strong><span>557K Peak</span></div>
+      </div>
+    </div>
+
+    <!-- Monumental Ovra Strip-Word -->
+    <div class="giant" data-k="w0" data-text="leo wang"></div>
+
+    <div class="plate plate--clickable intro-hide" data-k="L2" data-case="egets-th">
+      <div class="plate-frame">
+        <img src="./personal/stadium_live.webp" alt="Leo Wang SEA Field Edition">
+        <div class="plate-meta"><strong>Field Edition · SEA</strong><span>VN · TH · SG</span></div>
+      </div>
+    </div>
+    <div class="plate plate--clickable plate--always-meta intro-hide" data-k="L3" data-case="egets-crm">
+      <div class="plate-frame">
+        <img src="./art/sea_metropolis.webp" alt="Southeast Asia Growth Hubs">
+        <div class="plate-meta"><strong>Hanoi · HCMC · Bangkok</strong><span>2.4× Paid ROI</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stat-big intro-hide ui1" id="heroStat">
+      2.4×
+      <small id="heroStatSub"></small>
+    </div>
+    <p class="hero-copy intro-hide ui1" id="heroCopy"></p>
+    <div class="hero-actions intro-hide ui0">
+      <button type="button" class="ov-btn ov-btn--solid" id="heroBtnPrimary">
+        <span id="heroBtnPrimaryTxt"></span>
+        <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <button type="button" class="ov-btn" id="heroBtnSecondary">
+        <span id="heroBtnSecondaryTxt"></span>
+        <svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+
+    <div class="scroll-cue intro-hide ui0">
+      <span class="scroll-cue-line"></span>
+      <span id="scrollCueTxt">SCROLL TO EXPLORE · 01 / 05</span>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 1 — POSITIONING & 3-BRAND INTERACTIVE SPOTLIGHT ("growth")
+       ====================================================================== -->
+  <section class="sec" id="s1" data-sec="1">
+    <!-- Depth-blurred background plates (Ovra s1 signature) -->
+    <div class="plate plate--blur" data-k="B1">
+      <div class="plate-frame"><img src="./art/hanoi_heritage.webp" alt=""></div>
+    </div>
+    <div class="plate plate--blur" data-k="B2">
+      <div class="plate-frame"><img src="./art/sea_studio.webp" alt=""></div>
+    </div>
+
+    <!-- Main Suspended Brand Showcase Frame -->
+    <div class="plate plate--clickable plate--always-meta" data-k="C" id="s1MainPlate">
+      <div class="plate-frame">
+        <img id="s1MainImg" src="./cases/egets_fb_vn.webp" alt="Brand Showcase">
+        <div class="plate-meta">
+          <strong id="s1MainTitle">E-GetS · Vietnam &amp; Thailand</strong>
+          <span id="s1MainBadge">Click to Inspect ↗</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="s1-panel">
+      <div class="sec-eyebrow" id="s1Eyebrow"></div>
+      <h2 class="s1-headline" id="s1Headline"></h2>
+      <p class="s1-copy" id="s1Copy"></p>
+
+      <div class="brand-tabs" id="brandTabs"></div>
+
+      <div class="brand-stage-card">
+        <p id="brandStory" style="font-size:13px;line-height:1.6;color:#382B21"></p>
+        <div class="brand-metrics-row" id="brandMetrics"></div>
+      </div>
+    </div>
+
+    <div class="giant" data-k="w1" data-text="growth"></div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 2 — SYSTEMS, CAPABILITIES & AI STACK ("systems")
+       ====================================================================== -->
+  <section class="sec" id="s2" data-sec="2">
+    <div class="s2-left">
+      <div class="sec-eyebrow" id="s2Eyebrow"></div>
+      <p class="s2-intro" id="s2Intro"></p>
+      <button type="button" class="ov-btn" id="s2JumpCases">
+        <span id="s2BtnTxt"></span>
+        <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+
+      <div class="s2-specs-head" id="s2SpecsHead"></div>
+      <div class="specs-grid" id="specsGrid"></div>
+    </div>
+
+    <!-- Suspended Dark Obsidian Command Plate -->
+    <div class="cmd-plate">
+      <div class="cmd-card">
+        <div class="cmd-head">
+          <div class="cmd-tabs" id="cmdTabs">
+            <button type="button" class="cmd-tab is-active" data-cmd="funnel" id="cmdTabFunnel"></button>
+            <button type="button" class="cmd-tab" data-cmd="stack" id="cmdTabStack"></button>
+          </div>
+          <span style="font-family:var(--tight);font-size:11px;color:rgba(246,241,236,.5);letter-spacing:.1em">AI-NATIVE OPS</span>
+        </div>
+        <div class="cmd-body" id="cmdBody"></div>
+      </div>
+    </div>
+
+    <div class="giant" data-k="w2" data-text="systems" style="opacity:.08"></div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 3 — CAREER DOSSIER & VERIFIED CASE DECK ("dossier")
+       ====================================================================== -->
+  <section class="sec" id="s3" data-sec="3">
+    <div class="s3-grid">
+      <div class="dossier-col">
+        <div class="sec-eyebrow" id="s3ExpEyebrow"></div>
+        <div class="role-pills" id="rolePills"></div>
+        <div class="role-sheet" id="roleSheet"></div>
+      </div>
+
+      <div class="dossier-col">
+        <div class="sec-eyebrow" id="s3CaseEyebrow"></div>
+        <div class="case-filters" id="caseFilters"></div>
+        <div class="case-deck" id="caseDeck"></div>
+      </div>
+    </div>
+
+    <div class="giant" data-k="w3" data-text="dossier" style="opacity:.11"></div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 4 — CONNECT & SUSPENDED NON LA LINE-ART ("connect")
+       ====================================================================== -->
+  <section class="sec" id="s4" data-sec="4">
+    <div class="s4-left">
+      <div class="sec-eyebrow" id="s4Eyebrow"></div>
+      <h2 class="s4-head" id="s4Head"></h2>
+      <p class="s4-sub" id="s4Sub"></p>
+
+      <div class="contact-grid" id="contactGrid"></div>
+
+      <div class="s4-links">
+        <a class="ov-btn ov-btn--solid" href="mailto:yichen88leo@gmail.com">
+          <span id="s4EmailBtn"></span>
+          <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <a class="ov-btn" href="https://www.linkedin.com/in/yichen-wang-2b59a9306" target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn</span>
+          <svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <a class="ov-btn" href="https://github.com/yichen88leo" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Two Suspended Architectural Vietnamese Nón Lá Line-Art Sculptures (Ovra s3 signature) -->
+    <div class="line-art" data-k="LA"><svg viewBox="0 0 320 260"></svg></div>
+    <div class="line-art" data-k="LB"><svg viewBox="0 0 320 260"></svg></div>
+
+    <div class="giant" data-k="w4" data-text="connect"></div>
+  </section>
+
+</div>
+</div>
+
+<!-- Interactive Multi-Slide Case Study Lightbox -->
+<div class="lb-backdrop" id="lbBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="lb-modal" id="lbModal">
+    <div class="lb-media">
+      <div class="lb-stage"><img id="lbImg" src="" alt=""></div>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+    </div>
+    <div class="lb-info">
+      <div class="lb-top-row">
+        <span class="lb-cat" id="lbCat"></span>
+        <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+      </div>
+      <h3 class="lb-title" id="lbTitle"></h3>
+      <p class="lb-desc" id="lbDesc"></p>
+      <div class="lb-metrics" id="lbMetrics"></div>
+      <div class="lb-link-wrap" id="lbLinkWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Global Custom Vietnamese Nón Lá Cursor -->
+<div class="nonla-cursor" id="nonlaCursor" aria-hidden="true">
+  <span class="nonla-ring"></span>
+  <svg class="nonla-svg" viewBox="0 0 32 32" width="30" height="30" fill="none">
+    <defs>
+      <linearGradient id="nlGrad" x1="16" y1="2" x2="16" y2="22" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fdfaf3"/>
+        <stop offset="65%" stop-color="#efe5d1"/>
+        <stop offset="100%" stop-color="#dccaa8"/>
+      </linearGradient>
+    </defs>
+    <path d="M16 2.2L29.2 19.6C25.2 21.8 20.7 22.8 16 22.8C11.3 22.8 6.8 21.8 2.8 19.6L16 2.2Z" fill="url(#nlGrad)" stroke="#21170F" stroke-width="1.45" stroke-linejoin="round"/>
+    <path d="M16 2.6L11.4 22.1M16 2.6L20.6 22.1M16 2.6V22.6M8.7 13.4C13.3 15.1 18.7 15.1 23.3 13.4" stroke="#6e5a3e" stroke-width=".75" stroke-linecap="round" opacity=".52"/>
+    <path d="M10.4 21.8C11.8 26.2 13.6 28.4 16 28.4C18.4 28.4 20.2 26.2 21.6 21.8" stroke="#B83A3E" stroke-width="1.45" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<script>
+(()=>{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ==========================================================================
+   1. TRILINGUAL DATA (Strictly Verified · Zero Livestream · Zero KOL Links)
+   ========================================================================== */
+let lang = 'cn';
+const t = (cn, en, vi) => lang === 'cn' ? cn : lang === 'vi' ? vi : en;
+
+const NAV_ITEMS = [
+  { cn:'01 概览', en:'01 Overview', vi:'01 Tổng quan' },
+  { cn:'02 品牌操盘', en:'02 Brands', vi:'02 Thương hiệu' },
+  { cn:'03 增长系统', en:'03 Systems', vi:'03 Hệ thống' },
+  { cn:'04 履历案例', en:'04 Dossier', vi:'04 Hồ sơ' },
+  { cn:'05 联系', en:'05 Connect', vi:'05 Liên hệ' },
+];
+
+const BRANDS = [
+  {
+    id:'egets',
+    label:'01 · E-GetS',
+    img:'./cases/egets_fb_vn.webp',
+    caseId:'egets-fb-vn',
+    title:'E-GetS · Vietnam & Thailand',
+    storyCn:'统筹越/泰双国本地生活与外卖增长：独立管理 Google Ads（11 在投系列）与 Meta 月均 $7k–9k 预算，跑通 30K+ 泰国 FB、908.3K TikTok 爆款、1.88M+ 越南付费触及，以及 Zalo OA 金标 + 694 人企业微信私域复购闭环。',
+    storyEn:'Directed multi-country SEA local-life growth across Vietnam & Thailand: $7k–9k/mo Google & Meta Ads (2.4× ROI), 30K+ TH FB, 908.3K TikTok peak, 1.88M+ VN paid reach, and Zalo OA + 694-member WeCom CRM retention.',
+    storyVi:'Điều hành tăng trưởng đa quốc gia Việt – Thái: quản lý $7k–9k/tháng Google & Meta Ads (ROI 2.4×), FB Thái 30K+, TikTok đỉnh 908.3K views, 1,88M+ tiếp cận trả phí VN và hệ thống CRM Zalo OA + WeCom.',
+    metrics:[
+      { v:'2.4×', lCn:'付费投放 ROI', lEn:'Paid ROI', lVi:'ROI Quảng cáo' },
+      { v:'1.88M+', lCn:'越南付费触及', lEn:'VN Paid Reach', lVi:'Tiếp cận VN' },
+      { v:'908.3K', lCn:'TikTok 单条爆款', lEn:'TikTok Peak', lVi:'Đỉnh TikTok' },
+    ],
+  },
+  {
+    id:'fidovn',
+    label:'02 · Fidovn',
+    img:'./cases/fidovn_ip_story_board.webp',
+    caseId:'fidovn-ip',
+    title:'Fidovn · 3D VR OMO & Workplace IP',
+    storyCn:'向 CEO 汇报主导越南 3D VR + AI 房产及招聘 OMO 平台品牌与 GTM：获评 2024 国家金星奖 Top 10；统筹 4 团队 26 账号矩阵，并主创孵化 3D 职场动画 IP @songsotnoicongso（单条 557K / 537.5K 播放、9,550+ 转发）。',
+    storyEn:'Reported directly to CEO for Vietnam’s 3D VR + AI OMO platform: Top 10 National Gold Star Brand 2024, 26-account social matrix (24K FB · 146 YT), Android CPI < $0.27, and original 3D workplace IP @songsotnoicongso (557K peak views).',
+    storyVi:'Báo cáo trực tiếp CEO cho nền tảng 3D VR + AI OMO: Top 10 Sao Vàng Quốc Gia 2024, hệ thống 26 kênh (24K FB · 146 YT), CPI < $0.27 và sáng tạo IP hoạt hình 3D @songsotnoicongso (đỉnh 557K views).',
+    metrics:[
+      { v:'Top 10', lCn:'国家金星奖 2024', lEn:'National Award', lVi:'Sao Vàng 2024' },
+      { v:'557K', lCn:'原创 3D IP 峰值', lEn:'3D IP Peak', lVi:'Đỉnh IP 3D' },
+      { v:'<$0.27', lCn:'安卓下载 CPI', lEn:'Android CPI', lVi:'CPI Tải App' },
+    ],
+  },
+  {
+    id:'ying',
+    label:'03 · YING & Lead General',
+    img:'./cases/lg_fb_vn.webp',
+    caseId:'lead-general-sea',
+    title:'YING · SEA Travel & Multi-Country F&B',
+    storyCn:'操盘东南亚文旅品牌整合营销（Google/Meta 月均 $3k–5k 投放转化 3.5–4.2%，60+ 视觉物料与月产 15+ 短视频带来 +18% 有效咨询），并主导帅将军火锅新加坡 / 越南 / 印尼三国差异化本地社媒落地。',
+    storyEn:'Owned SEA travel integrated GTM ($3k–5k/mo paid media at 3.5–4.2% conversion, 60+ campaign assets, +18% qualified inquiries) and localized social expansion for Lead General Hotpot across Singapore, Vietnam & Indonesia.',
+    storyVi:'Phụ trách GTM du lịch ĐNA ($3k–5k/tháng quảng cáo đạt chuyển đổi 3,5–4,2%, 60+ ấn phẩm, +18% lead chất lượng) và bản địa hoá mạng xã hội cho Lead General tại Singapore, Việt Nam & Indonesia.',
+    metrics:[
+      { v:'3.5–4.2%', lCn:'广告转化率', lEn:'Ad Conversion', lVi:'Chuyển đổi Ads' },
+      { v:'+18%', lCn:'有效咨询提升', lEn:'Qualified Leads', lVi:'Tăng Lead' },
+      { v:'SG·VN·ID', lCn:'三国本地化落地', lEn:'3-Market Launch', lVi:'3 Thị trường' },
+    ],
+  },
+];
+
+const SPECS = [
+  { tCn:'付费增长投放', tEn:'Paid Acquisition', tVi:'Quảng cáo trả phí', dCn:'Google Ads + Meta 月均 $7k–9k，ROI 2.4×，CPL −25–30%', dEn:'$7k–9k/mo Google & Meta · 2.4× ROI · −25–30% CPL', dVi:'$7k–9k/tháng Google & Meta · ROI 2.4× · −25–30% CPL' },
+  { tCn:'多国社媒矩阵', tEn:'Multi-Country Matrix', tVi:'Ma trận đa quốc gia', dCn:'越/泰官号 + 3 大官微/小红书，30K+ FB · 908.3K TikTok', dEn:'VN & TH stacks + 3 XHS channels · 30K+ FB · 908K TT', dVi:'Việt – Thái + 3 kênh XHS · 30K+ FB · 908K TT' },
+  { tCn:'500+ 达人生态', tEn:'500+ Creator Network', tVi:'Mạng lưới 500+ KOL', dCn:'月均 50 位本地探店、短视频种草与联名团购合作', dEn:'~50 monthly store visits, seeding & co-brand promos', dVi:'50 chiến dịch/tháng review quán & seeding video' },
+  { tCn:'私域与复购 CRM', tEn:'Private-Domain CRM', tVi:'Private CRM', dCn:'Zalo OA 金标 + 694 企微群，56% 核销 · $0.81 裂变 CAC', dEn:'Zalo OA Gold + 694 WeCom · 56% redemption · $0.81 CAC', dVi:'Zalo OA + 694 WeCom · 56% dùng mã · CAC $0.81' },
+  { tCn:'原创动画 IP 破圈', tEn:'Original 3D IP', tVi:'IP Hoạt hình 3D', dCn:'@songsotnoicongso 职场痛点动画，557K 播放 · 9.5K 转发', dEn:'@songsotnoicongso workplace IP · 557K views · 9.5K shares', dVi:'@songsotnoicongso · 557K views · 9.5K chia sẻ' },
+  { tCn:'AI 与 Vibe Coding', tEn:'AI & Vibe Coding', tVi:'AI & Tự động hoá', dCn:'Antigravity / ChatGPT 批产脚本与周报，综合提效 3×', dEn:'Antigravity & GPT batch workflows · 3× output speed', dVi:'Antigravity & GPT tự động hoá · tăng tốc 3×' },
+];
+
+const FUNNEL = [
+  { s:'01', nCn:'获客 Acquisition', nEn:'01 Acquisition', nVi:'01 Thu hút', m:'ROI 2.4× · CPL −30%', dCn:'Google Ads（11 在投系列）+ Meta 分人群精准投放，按渠道严格核算新客成本。', dEn:'11 Google Ads campaigns + Meta targeting with strict channel-level CAC discipline.', dVi:'11 chiến dịch Google Ads + Meta đo lường sát CAC từng kênh.' },
+  { s:'02', nCn:'激活 Activation', nEn:'02 Activation', nVi:'02 Kích hoạt', m:'CTR 10.28% · 908K TT', dCn:'越南本土热梗/吉祥物视觉 + 强首单满减钩子，缩短新客首次下单路径。', dEn:'Localized Vietnamese meme/mascot creatives + high-urgency first-order vouchers.', dVi:'Nội dung meme bản địa + ưu đãi đơn đầu rút ngắn thời gian chuyển đổi.' },
+  { s:'03', nCn:'留存 Retention', nEn:'03 Retention', nVi:'03 Giữ chân', m:'Zalo OA + 694 WeCom', dCn:'Zalo OA 金标官号（<1h 响应）与河内/胡志明企微福利群分层推送会员权益。', dEn:'Zalo OA Gold (<1h SLA) + Hanoi (488) & HCMC (206) WeCom VIP communities.', dVi:'Zalo OA tích vàng (<1h) + cộng đồng WeCom Hà Nội (488) & TP.HCM (206).' },
+  { s:'04', nCn:'变现 Monetise', nEn:'04 Monetise', nVi:'04 Doanh thu', m:'3.5–4.2% · 8–10% Close', dCn:'高频联名套餐拉升客单价，文旅投放稳定 3.5–4.2%，房产高意向线索 8–10% 成交。', dEn:'High-frequency bundles in local-life, 3.5–4.2% travel paid conv., 8–10% real-estate close.', dVi:'Combo tăng giá trị đơn, 3,5–4,2% chuyển đổi du lịch & 8–10% chốt lead BĐS.' },
+  { s:'05', nCn:'裂变 Referral', nEn:'05 Referral', nVi:'05 Giới thiệu', m:'3,000/mo · $0.81 CAC', dCn:'专属归因链接追踪老带新裂变，月均新增 3,000 人，优惠券核销率达 56%。', dEn:'Link-tracked referral loops driving 3,000 new users/mo at $0.81 CAC & 56% redemption.', dVi:'Link giới thiệu đo lường riêng đạt 3.000 user/tháng (CAC $0.81, dùng mã 56%).' },
+];
+
+const TOOLS = [
+  { n:'ChatGPT', l:'./logos/chatgpt.svg' },
+  { n:'Antigravity', l:'./logos/antigravity.svg' },
+  { n:'Google Ads', l:'./logos/gads.svg' },
+  { n:'Meta Ads', l:'./logos/meta.svg' },
+  { n:'GA4', l:'./logos/ga4.svg' },
+  { n:'TikTok', l:'./logos/tiktok.svg' },
+  { n:'Xiaohongshu', l:'./logos/xiaohongshu.svg' },
+  { n:'Zalo OA', l:'./logos/zalo.svg' },
+  { n:'Notion', l:'./logos/notion.svg' },
+  { n:'Figma', l:'./logos/figma.svg' },
+  { n:'Canva', l:'./logos/canva.svg' },
+  { n:'Instagram', l:'./logos/instagram.svg' },
+];
+
+const ROLES = [
+  {
+    code:'E-GetS · 2025.11–Now',
+    companyCn:'柬单点（厦门）信息科技有限公司｜E-GetS 简单点',
+    companyEn:'E-GetS — Jian Dian Dian IT Co., Ltd.',
+    companyVi:'E-GetS — Công ty TNHH CNTT Jian Dian Dian',
+    role:'Digital Marketing Lead, Overseas',
+    metaCn:'越南河内 / 曼谷 · 汇报：国家经理',
+    metaEn:'Hanoi / Bangkok · Reports to Country Manager',
+    metaVi:'Hà Nội / Bangkok · Báo cáo Country Manager',
+    kpis:['2.4× ROI ($7k–9k/mo)','30K+ TH FB · 908.3K TT','500+ KOLs · $0.81 CAC'],
+    bulletsCn:[
+      '全渠道 0–1 搭建：统筹越/泰双国社媒矩阵 — FB 泰国 3 万+、TikTok @egets.th 单条 908.3K、FB 越南 1.88M+ 付费触及、IG @egets.vn 457 贴及小红书 3 大官号。',
+      '付费投放增长：独立操盘 Google Ads（11 在投系列：韩语餐饮/PMax/App/搜索）与 Meta，ROI 2.4×、CTR +22–28%、CPL −25–30%。',
+      '用户增长漏斗：搭建拉新—首单—复购拆账体系，联动满减券与会员权益提升高频复购。',
+      '品牌与达人生态：主导大促 KV、本地梗图/吉祥物视觉；累计建联 500+ 达人，月均落地 50 位探店与种草团购合作。',
+      '私域裂变与多城 SOP：运营 Zalo OA 金标与企微群（694+ 活跃用户），老带新月拉新 3,000 人（CAC $0.81、核销 56%）；输出河内/芒街/北宁/平阳四城门店 SOP。',
+    ],
+    bulletsEn:[
+      '0–1 Multi-Country Matrix: Operated VN & TH flagship stacks — 30K+ TH FB, 908.3K TikTok peak, 1.88M+ VN paid reach, 457 IG posts, plus 3 official Xiaohongshu channels.',
+      'Paid Media Performance: Managed $7k–9k/mo across 11 Google Ads campaigns & Meta — 2.4× ROI, CTR +22–28%, CPL −25–30% vs. baseline.',
+      'Full-Funnel Growth: Tracked channel-level CAC & first-order conversion, pairing voucher tiers with membership perks to lift repeat orders.',
+      'Brand & 500+ Creator Network: Directed festive KVs & localized memes; sourced 500+ creators (~50/mo store visits, seeding & group-buy deals).',
+      'Private CRM & 4-City SOPs: Operated Zalo OA Gold & 694+ WeCom diners, scaling referrals to 3,000/mo @ $0.81 CAC (56% redemption) across 4 cities.',
+    ],
+    bulletsVi:[
+      'Hệ thống đa quốc gia 0→1: Vận hành FB Thái 30K+, TikTok @egets.th 908.3K views, 1,88M+ tiếp cận trả phí VN, 457 bài IG & 3 kênh Xiaohongshu.',
+      'Quảng cáo hiệu suất: Quản lý $7k–9k/tháng trên 11 chiến dịch Google Ads & Meta — ROI 2.4×, CTR +22–28%, giảm CPL 25–30%.',
+      'Phễu tăng trưởng & KOL: Đo lường CAC từng kênh, kết nối 500+ KOL (50 chiến dịch/tháng review & seeding video ngắn).',
+      'Private CRM & SOP 4 thành phố: Vận hành Zalo OA tích vàng & 694+ thành viên WeCom; giới thiệu 3.000 user/tháng (CAC $0.81, dùng mã 56%).',
+    ],
+  },
+  {
+    code:'YING · 2025.01–2025.11',
+    companyCn:'杭州一二三耶管理咨询有限公司（YING）',
+    companyEn:'YING — Hangzhou 123Ye Management Consulting',
+    companyVi:'YING — Hangzhou 123Ye Management Consulting',
+    role:'Overseas Marketing Lead, SEA',
+    metaCn:'胡志明市 · 汇报：国家经理',
+    metaEn:'Ho Chi Minh City · Reports to Country Manager',
+    metaVi:'TP.HCM · Báo cáo Country Manager',
+    kpis:['3.5–4.2% Ad Conv.','60+ Assets (+18% Leads)','15+ Videos/mo (86K Peak)'],
+    bulletsCn:[
+      '整合营销与市场定位：负责东南亚文旅品牌整合营销与越南市场进入方案，明确渠道预算节奏并深度联动产品与销售。',
+      '付费投放与线索闭环：独立管理 Google Ads 与 Meta 月均 $3k–5k 投放，转化率稳定 3.5–4.2%，优化内容—咨询—成单链路。',
+      '视觉与短视频产出：交付 60+ 份广告 KV 与活动物料，月产 15+ 条短视频（均播 1.5 万、最高 8.6 万），有效咨询提升 +18%。',
+      '本地达人种草与三国餐饮拓展：对接 1 万–20 万粉丝本地达人产出路线评测短视频，并主导帅将军火锅新/越/印三国本地化落地。',
+    ],
+    bulletsEn:[
+      'Integrated GTM: Owned SEA travel brand positioning and Vietnam market-entry pacing across product, brand, and sales teams.',
+      'Paid Media & Leads: Managed $3k–5k/mo across Google & Meta holding 3.5–4.2% conversion and tightening inquiry-to-booking follow-up.',
+      'Creative & Short Video: Shipped 60+ campaign KVs & 15+ short videos/mo (15K avg, 86K peak views), lifting qualified inquiries +18%.',
+      'KOL Seeding & 3-Country F&B: Partnered with 10K–200K local creators on destination reviews and led Lead General Hotpot social localization across SG, VN & ID.',
+    ],
+    bulletsVi:[
+      'Chiến lược GTM tổng thể: Định vị gia nhập thị trường ĐNA cho thương hiệu du lịch, đồng bộ kênh và ngân sách cùng Kinh doanh.',
+      'Quảng cáo & Lead: Quản lý $3k–5k/tháng Google & Meta Ads (chuyển đổi 3,5–4,2%), tối ưu phễu tư vấn đặt tour.',
+      'Sáng tạo & Video ngắn: Triển khai 60+ ấn phẩm & 15+ video ngắn/tháng (đỉnh 86K views), tăng +18% khách tư vấn chất lượng.',
+      'Seeding KOL & F&B 3 nước: Hợp tác KOL 10K–200K và triển khai truyền thông bản địa hoá cho Lead General tại SG, VN & ID.',
+    ],
+  },
+  {
+    code:'Fidovn · 2024.03–2025.01',
+    companyCn:'Fidovn 股份有限公司（越南）',
+    companyEn:'Fidovn Co., Ltd. (Vietnam)',
+    companyVi:'Công ty TNHH Fidovn (Việt Nam)',
+    role:'Branding Manager',
+    metaCn:'胡志明市 · 汇报：CEO',
+    metaEn:'Ho Chi Minh City · Reports to CEO',
+    metaVi:'TP.HCM · Báo cáo CEO',
+    kpis:['Top 10 National Award','26-Channel Matrix','557K 3D IP · CPI <$0.27'],
+    bulletsCn:[
+      '品牌策略与 GTM：向 CEO 汇报主导 3D VR + AI 房产及招聘 OMO 平台差异化定位与视觉体系，获评 2024 国家金星奖 Top 10。',
+      '26 账号全平台矩阵：统筹 4 团队 26 账号生态（官方 FB 24K+、YouTube 146 支视频、招聘/房产垂类号及「VN快讯」双语专栏）。',
+      '原创职场动画 IP：主创孵化 3D 职场动画 IP @songsotnoicongso，深挖越南打工人痛点，单条视频 557K / 537.5K 播放、9,550+ 转发。',
+      '投放与 GA4 落地页优化：安卓下载 CPI 压低至 7,000 VND 以下（~$0.27）；GA4 热区优化使跳出率 −18%、停留 +25%。',
+      'B2B 峰会与成交：联合阿里云与山海图落地胡志明峰会；单季覆盖 100 万+，300+ 直接咨询实现 8–10% 成交率。',
+    ],
+    bulletsEn:[
+      'Brand & GTM: Reported to CEO for Vietnam’s 3D VR + AI OMO platform — earning Top 10 National Gold Star Brand 2024.',
+      '26-Account Matrix: Structured 4 teams across 26 channels (24K FB, 146 YouTube videos, Jobs/Real-Estate verticals & bilingual digest).',
+      'Original 3D Workplace IP: Incubated @songsotnoicongso animated workplace character hitting 557K & 537.5K peak views and 9,550+ shares.',
+      'Paid & GA4 Optimization: Drove Android App CPI under 7,000 VND (~$0.27); cut landing bounce rate −18% and lifted dwell time +25%.',
+      'Enterprise Summit & Close: Co-hosted B2B summit with Alibaba Cloud & Shanhaitu; reached 1M+/quarter with 8–10% close across 300+ direct inquiries.',
+    ],
+    bulletsVi:[
+      'Thương hiệu & GTM: Báo cáo CEO định vị nền tảng 3D VR + AI OMO — đạt Top 10 Thương hiệu Sao Vàng Quốc Gia 2024.',
+      'Hệ thống 26 kênh: Quy hoạch 4 đội nhóm (24K FB, 146 video YouTube, mảng Việc làm/BĐS & bản tin song ngữ).',
+      'IP Hoạt hình 3D: Đồng sáng lập @songsotnoicongso khai thác nỗi đau công sở, đạt đỉnh 557K & 537.5K views, 9.550+ chia sẻ.',
+      'Quảng cáo, GA4 & Hội nghị: CPI tải App < $0.27, giảm 18% thoát trang GA4; đồng tổ chức hội nghị cùng Alibaba Cloud & chốt 8–10% trên 300+ lead.',
+    ],
+  },
+  {
+    code:'Chongwen · 2021–2024',
+    companyCn:'云南崇文教育科技有限公司',
+    companyEn:'Yunnan Chongwen Education Technology',
+    companyVi:'Yunnan Chongwen Education Technology',
+    role:'Campus Director / Channel Manager',
+    metaCn:'昆明 · 本科在读全职',
+    metaEn:'Kunming · Full-time during B.A.',
+    metaVi:'Côn Minh · Toàn thời gian',
+    kpis:['85%+ Renewal (1,000+)','12 Schools (+20–22%)','120+ Leads/mo'],
+    bulletsCn:[
+      '渠道拓展与招生：独立开拓并签约 12 所合作学校，推动年度招生规模稳定增长 +20–22%。',
+      '校区统筹与续报：管理 40 名专兼职教师与 1,000+ 在读学生，搭建教学与家校服务标准实现 85%+ 高续报率。',
+      '商业代运营与活动：为商业客户代运营抖音与小红书（涨粉 +5,000、月均 120+ 线索、转化 12–15%）；策划执行 20+ 场商业与舞台活动。',
+    ],
+    bulletsEn:[
+      'Channel Expansion: Independently signed 12 partner schools, lifting annual enrolment +20–22%.',
+      'Campus Operations: Managed 40 instructors and 1,000+ students with an 85%+ renewal rate.',
+      'Commercial Social Ops & Events: Operated Douyin/XHS for clients (+5,000 fans, 120+ monthly leads at 12–15% conv.) and delivered 20+ events.',
+    ],
+    bulletsVi:[
+      'Mở rộng kênh: Ký kết 12 trường đối tác, tăng trưởng tuyển sinh +20–22%/năm.',
+      'Vận hành cơ sở: Quản lý 40 giáo viên & 1.000+ học viên, giữ tỷ lệ tái đăng ký >85%.',
+      'Kênh thương mại & Sự kiện: Vận hành Douyin/XHS (+5.000 follower, 120+ lead/tháng, chốt 12–15%) và tổ chức 20+ sự kiện.',
+    ],
+  },
+];
+
+const CASES = [
+  {
+    id:'egets-fb-vn', brand:'egets',
+    cat:'E-GetS · Vietnam',
+    titleCn:'越南社媒与付费投放（1.88M+ 触及）', titleEn:'Vietnam Paid & Social Growth (1.88M+)', titleVi:'Tăng trưởng Việt Nam (1,88M+)',
+    subCn:'FB 6,918 粉 · 10.28% CTR · 11 Google 系列', subEn:'6,918 FB · 10.28% CTR · 11 Google Campaigns', subVi:'6.918 FB · CTR 10,28% · 11 chiến dịch Google',
+    descCn:'统筹 E-GetS 越南官方 Facebook、Instagram 与 Google Ads（11 个在投系列：韩语餐饮、PMax、App、搜索）组合投放，叠加越南本土热梗与吉祥物视觉，实现 1.88M+ 付费触及、10.28% 峰值 CTR 与 2.4× 投放 ROI。',
+    descEn:'Orchestrated E-GetS Vietnam Facebook, Instagram & 11 Google Ads campaigns paired with localized Vietnamese meme/mascot creatives — achieving 1.88M+ paid reach, 10.28% peak CTR, and 2.4× ROI.',
+    descVi:'Điều hành Facebook, Instagram & 11 chiến dịch Google Ads tại Việt Nam kết hợp nội dung meme bản địa — đạt 1,88M+ tiếp cận trả phí, CTR 10,28% và ROI 2.4×.',
+    gallery:['./cases/egets_fb_vn.webp','./cases/egets_google_ads.webp','./cases/egets_meme_football_1.webp','./cases/egets_mascot_hotpot.webp'],
+    metrics:[{v:'1.88M+',l:'Paid Reach'},{v:'2.4×',l:'Google/Meta ROI'},{v:'10.28%',l:'Peak CTR'},{v:'−25–30%',l:'CPL Reduction'}],
+    link:'https://www.instagram.com/egets.vn/', linkLabel:'Instagram @egets.vn',
+  },
+  {
+    id:'egets-th', brand:'egets',
+    cat:'E-GetS · Thailand',
+    titleCn:'泰国五渠道矩阵与 908.3K TikTok 爆款', titleEn:'Thailand 5-Channel Stack & 908.3K TikTok', titleVi:'Hệ thống Thái Lan & 908.3K TikTok',
+    subCn:'FB 30K+ 粉 · TikTok 908.3K 单条播放', subEn:'30K+ FB Fans · 908.3K Single Video', subVi:'30K+ FB · Video đỉnh 908.3K views',
+    descCn:'统筹 E-GetS 泰国 Facebook（3 万+ 粉丝）、TikTok @egets.th（单条爆款 908.3K 播放）及 Linktree 五渠道流量收口，结合曼谷本地美食文化与华人双语小红书实现双客群增长。',
+    descEn:'Operated E-GetS Thailand Facebook (30K+ followers), TikTok @egets.th (908.3K peak video views), and unified Linktree routing across Thai locals and Bangkok expats.',
+    descVi:'Vận hành FB Thái Lan (30K+ follower), TikTok @egets.th (đỉnh 908.3K views) và cổng điều hướng 5 kênh Linktree tại Bangkok.',
+    gallery:['./cases/egets_fb_th_full.webp','./cases/egets_tiktok_top_video.webp','./cases/live_egets_th_linktree.webp'],
+    metrics:[{v:'30K+',l:'TH Facebook Fans'},{v:'908.3K',l:'TikTok Peak Video'},{v:'5 Hubs',l:'Unified Channels'},{v:'VN + TH',l:'Cross-Border Ops'}],
+    link:'https://linktr.ee/egets.th', linkLabel:'E-GetS Thailand Hub',
+  },
+  {
+    id:'egets-xhs', brand:'egets',
+    cat:'E-GetS · Xiaohongshu',
+    titleCn:'小红书三大官方号 + 抖音华人获客', titleEn:'3 Official Xiaohongshu & Douyin Channels', titleVi:'3 Kênh Xiaohongshu & Douyin Chính Thức',
+    subCn:'泰国蓝V / 越南官号 / 品牌总号联动', subEn:'TH Verified / VN Official / Brand HQ', subVi:'Thái Lan / Việt Nam / Trang Tổng',
+    descCn:'针对东南亚华人与出海旅行客群，矩阵化运营 E-GetS 小红书三大官方主页（泰国蓝V、越南、品牌总号）及抖音垂类号，以本地避坑攻略与福利券承接高意向外卖订单。',
+    descEn:'Operated 3 official Xiaohongshu flagship accounts (Thailand Verified, Vietnam, Brand HQ) plus Douyin to capture high-intent Chinese expat and traveler demand across SEA.',
+    descVi:'Vận hành 3 trang Xiaohongshu chính thức (Thái Lan, Việt Nam, Tổng) cùng Douyin nhắm tới cộng đồng người Hoa và khách du lịch tại ĐNA.',
+    gallery:['./cases/xhs_egets_main.webp','./cases/xhs_egets_th.webp','./cases/xhs_egets_vn.webp','./cases/egets_douyin_full.webp'],
+    metrics:[{v:'3 Official',l:'XHS Flagships'},{v:'Douyin',l:'Expat Video Funnel'},{v:'Dual',l:'Local + Expat Audience'},{v:'4 Cities',l:'Playbook Sync'}],
+    link:'https://www.xiaohongshu.com/user/profile/655cbf15000000000202bfe5', linkLabel:'Xiaohongshu Official',
+  },
+  {
+    id:'egets-crm', brand:'egets',
+    cat:'E-GetS · Private CRM',
+    titleCn:'Zalo OA 金标官号 & 企业微信私域矩阵', titleEn:'Zalo OA Gold & WeCom Private CRM', titleVi:'Zalo OA Tích Vàng & Private CRM WeCom',
+    subCn:'河内 488 + 胡志明 206 活跃群 · 56% 核销', subEn:'488 Hanoi + 206 HCMC WeCom · 56% Redeem', subVi:'488 Hà Nội + 206 TP.HCM · 56% Dùng mã',
+    descCn:'本土侧运营 Zalo OA 金标企业官号（<1 小时客服响应 SLA），华人侧精细运营企业微信河内 488 人与胡志明 206 人高活跃福利群，联动专属追踪链接跑出月均 3,000 裂变新客（$0.81 CAC、56% 核销率）。',
+    descEn:'Paired Zalo OA Gold Enterprise (<1h response SLA) for Vietnamese locals with 488 Hanoi + 206 HCMC WeCom VIP diner groups, driving 3,000 referrals/mo @ $0.81 CAC and 56% voucher redemption.',
+    descVi:'Kết hợp Zalo OA tích vàng (<1h phản hồi) cùng cộng đồng WeCom Hà Nội (488) & TP.HCM (206), đạt 3.000 user mới/tháng qua giới thiệu (CAC $0.81, dùng mã 56%).',
+    gallery:['./cases/egets_crm_zalo_wecom.webp','./cases/egets_zalo_oa.webp','./cases/egets_wecom_hanoi.webp','./cases/egets_wecom_hcmc.webp'],
+    metrics:[{v:'694+',l:'Active WeCom Diners'},{v:'56%',l:'Coupon Redemption'},{v:'3,000/mo',l:'Tracked Referrals'},{v:'$0.81',l:'Referral CAC'}],
+    link:null,
+  },
+  {
+    id:'fidovn-ip', brand:'fidovn',
+    cat:'Fidovn · Original 3D IP',
+    titleCn:'原创 3D 职场动画 IP @songsotnoicongso', titleEn:'Original 3D Workplace IP (@songsotnoicongso)', titleVi:'IP Hoạt Hình 3D Công Sở (@songsotnoicongso)',
+    subCn:'单条 557K / 537.5K 播放 · 9,550+ 转发', subEn:'557K & 537.5K Peak Views · 9,550+ Shares', subVi:'Đỉnh 557K & 537.5K Views · 9.550+ Chia sẻ',
+    descCn:'主创孵化 Fidovn 旗下原创 3D 动画职场 IP「Sống Sót Nơi Công Sở（职场求生记）」：深度挖掘越南白领加薪、加班、职场社交痛点，以高共鸣短剧动画破圈，单条播放突破 557K 与 537.5K、自然转发超 9,550 次，将冰冷招聘平台转化为年轻职场人愿意主动转发的品牌资产。',
+    descEn:'Co-created Fidovn’s original 3D animated workplace character IP (@songsotnoicongso), translating real Vietnamese office pain points into viral short-form episodes — hitting 557K & 537.5K views and 9,550+ organic shares.',
+    descVi:'Đồng sáng lập IP hoạt hình 3D "Sống Sót Nơi Công Sở" khai thác sâu nỗi đau dân văn phòng Việt Nam — đạt đỉnh 557K & 537.5K lượt xem và 9.550+ lượt chia sẻ tự nhiên.',
+    gallery:['./cases/fidovn_ip_story_board.webp','./cases/fidovn_songsot_ip.webp'],
+    metrics:[{v:'557K',l:'Top Episode Views'},{v:'537.5K',l:'2nd Viral Episode'},{v:'9,550+',l:'Organic Shares'},{v:'6.6K',l:'Core IP Fans'}],
+    link:null,
+  },
+  {
+    id:'fidovn-social-matrix', brand:'fidovn',
+    cat:'Fidovn · Brand & Matrix',
+    titleCn:'26 账号全平台矩阵 & 国家金星奖 Top 10', titleEn:'26-Channel Matrix & Top 10 National Award', titleVi:'Hệ Thống 26 Kênh & Top 10 Sao Vàng 2024',
+    subCn:'FB 24K+ · YouTube 146 支视频 · 阿里云峰会', subEn:'24K+ FB · 146 YT Videos · Alibaba Summit', subVi:'24K+ FB · 146 Video YT · Hội nghị Alibaba',
+    descCn:'向 CEO 汇报统筹 Fidovn 越南 3D VR + AI 房产招聘平台品牌建设：搭建 4 团队 26 账号矩阵（FB 24K+、YouTube 146 支视频、TikTok 31.3K 职场号、LinkedIn 1,103 关注），联合阿里云落地胡志明 B2B 峰会并获评 2024 国家金星奖 Top 10。',
+    descEn:'Directed Fidovn’s 26-account ecosystem across 4 teams (24K FB, 146 YouTube videos, 31.3K TikTok, LinkedIn), co-hosted HCMC B2B summit with Alibaba Cloud, and earned Top 10 National Gold Star Brand 2024.',
+    descVi:'Quy hoạch hệ thống 26 kênh cho 4 đội nhóm (24K FB, 146 video YT, 31.3K TikTok, LinkedIn), đồng tổ chức hội nghị cùng Alibaba Cloud và đạt Top 10 Sao Vàng Quốc Gia 2024.',
+    gallery:['./cases/fidovn_goldstar.webp','./cases/fidovn_fb_24k.webp','./cases/fidovn_yt_official.webp','./cases/fidovn_alibaba.webp'],
+    metrics:[{v:'Top 10',l:'Gold Star 2024'},{v:'26 Accts',l:'4-Team Matrix'},{v:'24K+',l:'Official FB Fans'},{v:'146',l:'YouTube Videos'}],
+    link:'https://www.facebook.com/fidovnvietnamofficial', linkLabel:'Fidovn Official FB',
+  },
+  {
+    id:'lead-general-sea', brand:'ying',
+    cat:'YING · Multi-Country F&B',
+    titleCn:'帅将军火锅 新 / 越 / 印三国本地化拓展', titleEn:'Lead General Hotpot (SG · VN · ID)', titleVi:'Lẩu Lead General (SG · VN · ID)',
+    subCn:'新加坡小红书 · 越南/印尼本地 FB 差异化打法', subEn:'SG Xiaohongshu · VN & ID Localized FB', subVi:'Xiaohongshu SG · FB bản địa VN & ID',
+    descCn:'针对新加坡、越南、印尼三国截然不同的宗教文化与消费语境，拆解差异化视觉与社媒阵地策略（新加坡小红书重品质种草、越南/印尼 FB 重门店聚餐与本地化优惠），沉淀可跨国复制的餐饮出海 SOP。',
+    descEn:'Tailored distinct localization strategies across Singapore (Xiaohongshu quality seeding), Vietnam & Indonesia (localized Facebook dining campaigns), establishing a repeatable cross-border F&B launch SOP.',
+    descVi:'Triển khai chiến lược bản địa hoá riêng biệt cho Singapore (Xiaohongshu), Việt Nam & Indonesia (Facebook), xây dựng bộ SOP mở rộng F&B đa quốc gia.',
+    gallery:['./cases/lg_fb_vn.webp','./cases/lg_xhs_sg.webp','./cases/lg_fb_id.webp'],
+    metrics:[{v:'3 Markets',l:'SG · VN · ID'},{v:'3.5–4.2%',l:'Paid Conversion'},{v:'+18%',l:'Qualified Inquiries'},{v:'60+',l:'Campaign Assets'}],
+    link:null,
+  },
+  {
+    id:'egets-growth-board', brand:'egets',
+    cat:'E-GetS · Growth Ops',
+    titleCn:'多语种 AI 视觉批产 & 增长看板体系', titleEn:'AI Creative Pipeline & Growth Ops Board', titleVi:'Quy Trình AI Creative & Bảng Tăng Trưởng',
+    subCn:'脱敏增长看板 · 3× 素材批产提效', subEn:'Sanitized Growth Board · 3× Creative Speed', subVi:'Bảng dữ liệu tăng trưởng · Tăng tốc 3×',
+    descCn:'以 Midjourney + Antigravity + Notion SOP 重构多语种营销素材生产与周报归因流水线，让精干团队高效覆盖越南多城与泰国跨市场日常投放及活动排期。',
+    descEn:'Rebuilt multi-language creative production and weekly attribution reporting with Midjourney, Antigravity & Notion SOPs — tripling creative throughput across SEA markets.',
+    descVi:'Tái cấu trúc quy trình sản xuất creative đa ngôn ngữ và báo cáo tuần bằng Midjourney, Antigravity & Notion SOP — tăng tốc 3× hiệu suất.',
+    gallery:['./cases/egets_growth_matrix_board.webp','./cases/egets_ai_visual.webp','./cases/egets_meme_drinks_grid.webp'],
+    metrics:[{v:'3×',l:'Production Speed'},{v:'4 Cities',l:'Store Online SOP'},{v:'NDA-Safe',l:'Executive Reporting'},{v:'AI-Native',l:'Vibe Coding Ops'}],
+    link:null,
+  },
+];
+
+const CONTACTS = [
+  { key:'email', lCn:'电子邮箱', lEn:'Email', lVi:'Email', val:'yichen88leo@gmail.com' },
+  { key:'vn', lCn:'越南电话 / Zalo', lEn:'Vietnam Tel / Zalo', lVi:'SĐT Việt Nam / Zalo', val:'+84 0972384687' },
+  { key:'cn', lCn:'中国电话', lEn:'China Tel', lVi:'SĐT Trung Quốc', val:'+86 151 2628 3382' },
+  { key:'wx', lCn:'微信 WeChat', lEn:'WeChat ID', lVi:'WeChat', val:'wyc3650249' },
+];
+
+/* ==========================================================================
+   2. STATE & UI RENDERING
+   ========================================================================== */
+let brandIdx = 0;
+let cmdTab = 'funnel';
+let activeFunnel = 0;
+let roleIdx = 0;
+let caseFilter = 'all';
+let activeCase = null;
+let lbSlide = 0;
+
+function renderAllText(){
+  // Top nav
+  $('#topNav').innerHTML = NAV_ITEMS.map((item, i) =>
+    `<button type="button" class="${i===idx?'is-active':''}" data-goto="${i}">${t(item.cn,item.en,item.vi)}</button>`
+  ).join('');
+  $$('#topNav button').forEach(b => b.addEventListener('click', () => jumpTo(+b.dataset.goto)));
+
+  // Hero
+  $('#heroKicker').textContent = t('东南亚常驻 · 海外数字营销与用户增长负责人', 'SEA-BASED · OVERSEAS DIGITAL MARKETING & GROWTH LEAD', 'THƯỜNG TRÚ ĐNA · TRƯỞNG NHÓM DIGITAL MARKETING & TĂNG TRƯỞNG');
+  $('#heroStatSub').textContent = t('Google & Meta 付费投放 ROI', 'Google & Meta Paid ROI', 'ROI Google & Meta Ads');
+  $('#heroCopy').textContent = t(
+    '王一臣 Leo Wang — 4 年海外数字营销与品牌增长实战，横跨越南、泰国、新加坡与印尼。用精准投放、500+ 达人生态与 AI 自动化，把出海执行沉淀为可复利的长期资产。',
+    'Leo Wang — 4+ years scaling overseas brands across Vietnam, Thailand, Singapore & Indonesia. Uniting paid media precision, 500+ creator ecosystems, and AI-native workflows.',
+    'Leo Wang — hơn 4 năm tăng trưởng thương hiệu tại Việt Nam, Thái Lan, Singapore & Indonesia. Kết hợp Paid Media chính xác, 500+ KOL và quy trình AI tự động hoá.'
+  );
+  $('#heroBtnPrimaryTxt').textContent = t('进入操盘履历', 'Explore Dossier', 'Xem Hồ Sơ');
+  $('#heroBtnSecondaryTxt').textContent = t('直接联系', 'Direct Contact', 'Liên Hệ');
+  $('#scrollCueTxt').textContent = t('向下滚动探索 · 01 / 05', 'SCROLL TO EXPLORE · 01 / 05', 'CUỘN XUỐNG KHÁM PHÁ · 01 / 05');
+
+  // Section 1
+  $('#s1Eyebrow').textContent = t('02 / 核心品牌操盘', '02 / BRAND SPOTLIGHT', '02 / THƯƠNG HIỆU TIÊU BIỂU');
+  $('#s1Headline').innerHTML = lang === 'cn'
+    ? '不止做流量曝光，而是把出海增长做成 <em>可复制系统</em>。'
+    : lang === 'vi'
+    ? 'Không chỉ chạy quảng cáo — xây dựng <em>hệ thống tăng trưởng</em>.'
+    : 'Not one-off campaigns — repeatable <em>overseas growth systems</em>.';
+  $('#s1Copy').textContent = t(
+    '直接向国家经理与 CEO 汇报，切换下方三大核心操盘项目，点击左侧悬吊主图可直接查看实证案例图库：',
+    'Reporting directly to Country Managers & CEOs. Switch between the 3 core brands below or click the suspended plate to inspect full case galleries:',
+    'Báo cáo trực tiếp Country Manager & CEO. Chuyển đổi giữa 3 thương hiệu bên dưới hoặc nhấn vào khung ảnh treo để xem chi tiết:'
+  );
+  renderBrandSpotlight();
+
+  // Section 2
+  $('#s2Eyebrow').textContent = t('03 / 能力规格与 AI 工作流', '03 / GROWTH SPECS & AI STUDIO', '03 / NĂNG LỰC & HỆ THỐNG AI');
+  $('#s2Intro').textContent = t(
+    '左手操盘真金白银的 Google / Meta 投放归因与私域复购，右手用 Antigravity / ChatGPT Vibe Coding 把多语种内容、创意批产与周报复盘全部流水线化。',
+    'Pairing hands-on Google & Meta attribution and private-domain CRM with AI-native Vibe Coding workflows to triple multi-language execution speed.',
+    'Kết hợp thực chiến Google / Meta Ads & Private CRM cùng quy trình AI Vibe Coding giúp tăng tốc gấp 3 lần hiệu suất đa ngôn ngữ.'
+  );
+  $('#s2BtnTxt').textContent = t('查看完整履历与案例', 'Open Full Dossier', 'Xem Hồ Sơ & Dự Án');
+  $('#s2SpecsHead').textContent = t('核心能力指标 · SPECS', 'CORE CAPABILITIES · SPECS', 'NĂNG LỰC CỐT LÕI · SPECS');
+  $('#specsGrid').innerHTML = SPECS.map(sp =>
+    `<div class="spec-bul"><strong>${t(sp.tCn,sp.tEn,sp.tVi)}</strong><span>${t(sp.dCn,sp.dEn,sp.dVi)}</span></div>`
+  ).join('');
+  $('#cmdTabFunnel').textContent = t('AARRR 增长漏斗', 'AARRR Funnel', 'Phễu AARRR');
+  $('#cmdTabStack').textContent = t('工具栈与三语能力', 'Stack & Languages', 'Công cụ & Ngôn ngữ');
+  renderCmdBody();
+
+  // Section 3
+  $('#s3ExpEyebrow').textContent = t('04A / 完整工作经历（4 段全整合）', '04A / FULL CAREER TIMELINE', '04A / LỘ TRÌNH KINH NGHIỆM');
+  $('#s3CaseEyebrow').textContent = t('04B / 实证社媒与增长案例（点击看多图）', '04B / VERIFIED CASE DECK (CLICK TO INSPECT)', '04B / DỰ ÁN THỰC CHIẾN (NHẤN ĐỂ XEM)');
+  renderRoles();
+  renderCases();
+
+  // Section 4
+  $('#s4Eyebrow').textContent = t('05 / 海外岗位与增长合作', '05 / DIRECT CONTACT · GMT+7', '05 / LIÊN HỆ TRỰC TIẾP · GMT+7');
+  $('#s4Head').innerHTML = lang === 'cn'
+    ? '常驻东南亚 <span id="tick">4</span>+ 年实战，随时开启对话。'
+    : lang === 'vi'
+    ? '<span id="tick">4</span>+ năm thực chiến ĐNA — sẵn sàng kết nối.'
+    : '<span id="tick">4</span>+ years in SEA — ready for your next market.';
+  $('#s4Sub').textContent = t(
+    '目前常驻越南河内，支持外派东南亚及全球出海核心市场。点击下方任意卡片即可一键复制联系方式：',
+    'Based in Hanoi (GMT+7) and open to overseas growth & digital marketing leadership roles. Click any card below to copy instantly:',
+    'Hiện đang làm việc tại Hà Nội (GMT+7), sẵn sàng cho các vị trí Digital Marketing & Tăng trưởng quốc tế. Nhấn vào thẻ để sao chép nhanh:'
+  );
+  $('#s4EmailBtn').textContent = t('发送邮件沟通', 'Send Email', 'Gửi Email');
+  renderContacts();
+}
+
+function renderBrandSpotlight(){
+  $('#brandTabs').innerHTML = BRANDS.map((b, i) =>
+    `<button type="button" class="brand-tab ${i===brandIdx?'is-active':''}" data-bi="${i}">${b.label}</button>`
+  ).join('');
+  $$('#brandTabs button').forEach(btn => btn.addEventListener('click', () => {
+    brandIdx = +btn.dataset.bi;
+    renderBrandSpotlight();
+  }));
+  const cur = BRANDS[brandIdx];
+  $('#s1MainImg').src = cur.img;
+  $('#s1MainTitle').textContent = cur.title;
+  $('#s1MainBadge').textContent = t('点击看实证图库 ↗', 'Inspect Gallery ↗', 'Xem chi tiết ↗');
+  $('#s1MainPlate').dataset.case = cur.caseId;
+  $('#brandStory').textContent = t(cur.storyCn, cur.storyEn, cur.storyVi);
+  $('#brandMetrics').innerHTML = cur.metrics.map(m =>
+    `<div class="bm-item"><strong>${m.v}</strong><span>${t(m.lCn,m.lEn,m.lVi)}</span></div>`
+  ).join('');
+}
+
+function renderCmdBody(){
+  $$('#cmdTabs button').forEach(b => b.classList.toggle('is-active', b.dataset.cmd === cmdTab));
+  if (cmdTab === 'funnel'){
+    $('#cmdBody').innerHTML = `<div class="funnel-list">${FUNNEL.map((f,i) => `
+      <button type="button" class="funnel-row ${i===activeFunnel?'is-active':''}" data-fi="${i}">
+        <div class="funnel-row-top">
+          <span>${t(f.nCn,f.nEn,f.nVi)}</span>
+          <em>${f.m}</em>
+        </div>
+        ${i===activeFunnel ? `<p>${t(f.dCn,f.dEn,f.dVi)}</p>` : ''}
+      </button>`).join('')}</div>
+      <button type="button" class="cmd-proof" id="cmdProofBtn">
+        <img src="./cases/egets_growth_matrix_board.webp" alt="">
+        <div>
+          <strong>${t('E-GetS 多市场增长与归因看板','E-GetS Multi-Market Growth Board','Bảng đo lường tăng trưởng đa thị trường E-GetS')}</strong>
+          <span>${t('点击查看脱敏看板与 AI 批产实证 ↗','Inspect redacted dashboard & AI creative workflow ↗','Xem chi tiết bảng dữ liệu & quy trình AI ↗')}</span>
+        </div>
+      </button>`;
+    $$('#cmdBody .funnel-row').forEach(b => b.addEventListener('click', () => {
+      activeFunnel = +b.dataset.fi;
+      renderCmdBody();
+    }));
+    const proofBtn = $('#cmdProofBtn');
+    if (proofBtn) proofBtn.addEventListener('click', () => openLightbox('egets-growth-board'));
+  } else {
+    $('#cmdBody').innerHTML = `
+      <div class="tools-grid">${TOOLS.map(tl => `
+        <div class="tool-chip"><img src="${tl.l}" alt=""><span>${tl.n}</span></div>`).join('')}
+      </div>
+      <div class="lang-meter-wrap">
+        <div class="lm-row"><span class="lm-label">${t('中文 · 母语','Mandarin · Native','Tiếng Trung · Bản ngữ')}</span><div class="lm-track"><div class="lm-fill" style="width:100%"></div></div><span>100%</span></div>
+        <div class="lm-row"><span class="lm-label">${t('英语 · CET-6 工作','English · Business','Tiếng Anh · Thương mại')}</span><div class="lm-track"><div class="lm-fill" style="width:90%"></div></div><span>90%</span></div>
+        <div class="lm-row"><span class="lm-label">${t('越南语 · 业务沟通','Vietnamese · Working','Tiếng Việt · Công việc')}</span><div class="lm-track"><div class="lm-fill lm-fill--accent" style="width:78%"></div></div><span>78%</span></div>
+      </div>`;
+  }
+}
+
+function formatBullet(str){
+  const idxSep = str.indexOf('：') !== -1 ? str.indexOf('：') : str.indexOf(':');
+  if (idxSep > 0 && idxSep < 34){
+    return `<strong>${str.slice(0, idxSep+1)}</strong>${str[idxSep]===':'?' ':''}${str.slice(idxSep+1).trimStart()}`;
+  }
+  return str;
+}
+
+function renderRoles(){
+  $('#rolePills').innerHTML = ROLES.map((r,i) =>
+    `<button type="button" class="role-pill ${i===roleIdx?'is-active':''}" data-ri="${i}">${r.code}</button>`
+  ).join('');
+  $$('#rolePills button').forEach(b => b.addEventListener('click', () => {
+    roleIdx = +b.dataset.ri;
+    renderRoles();
+  }));
+  const r = ROLES[roleIdx];
+  const bullets = lang === 'cn' ? r.bulletsCn : lang === 'vi' ? r.bulletsVi : r.bulletsEn;
+  $('#roleSheet').innerHTML = `
+    <div class="role-head">
+      <div>
+        <h3>${t(r.companyCn,r.companyEn,r.companyVi)}</h3>
+        <div class="role-sub">${r.role}</div>
+      </div>
+      <div class="role-meta-right">${t(r.metaCn,r.metaEn,r.metaVi)}</div>
+    </div>
+    <div class="role-kpis">${r.kpis.map(k => `<span class="role-kpi">${k}</span>`).join('')}</div>
+    <ul class="role-bullets">${bullets.map(b => `<li>${formatBullet(b)}</li>`).join('')}</ul>`;
+}
+
+function renderCases(){
+  const filters = [
+    { id:'all', cn:'全部 (8)', en:'All (8)', vi:'Tất cả (8)' },
+    { id:'egets', cn:'E-GetS', en:'E-GetS', vi:'E-GetS' },
+    { id:'fidovn', cn:'Fidovn', en:'Fidovn', vi:'Fidovn' },
+    { id:'ying', cn:'YING / 餐饮', en:'YING / F&B', vi:'YING / F&B' },
+  ];
+  $('#caseFilters').innerHTML = filters.map(f =>
+    `<button type="button" class="case-filter ${f.id===caseFilter?'is-active':''}" data-cf="${f.id}">${t(f.cn,f.en,f.vi)}</button>`
+  ).join('');
+  $$('#caseFilters button').forEach(b => b.addEventListener('click', () => {
+    caseFilter = b.dataset.cf;
+    renderCases();
+  }));
+  const list = caseFilter === 'all' ? CASES : CASES.filter(c => c.brand === caseFilter);
+  $('#caseDeck').innerHTML = list.map(c => `
+    <button type="button" class="case-tile" data-open-case="${c.id}">
+      <div class="case-thumb">
+        <img src="${c.gallery[0]}" alt="${c.titleEn}" loading="lazy">
+        <span class="case-badge">${c.cat}</span>
+      </div>
+      <div class="case-tile-body">
+        <strong>${t(c.titleCn,c.titleEn,c.titleVi)}</strong>
+        <span>${t(c.subCn,c.subEn,c.subVi)}</span>
+      </div>
+    </button>`).join('');
+  $$('#caseDeck .case-tile').forEach(btn => btn.addEventListener('click', () => openLightbox(btn.dataset.openCase)));
+}
+
+function renderContacts(){
+  $('#contactGrid').innerHTML = CONTACTS.map(c => `
+    <button type="button" class="contact-chip" data-copy="${c.val}">
+      <span>
+        <small>${t(c.lCn,c.lEn,c.lVi)}</small>
+        <strong>${c.val}</strong>
+      </span>
+      <span class="copy-tag">${t('复制','Copy','Chép')}</span>
+    </button>`).join('');
+  $$('#contactGrid .contact-chip').forEach(btn => btn.addEventListener('click', () => {
+    navigator.clipboard?.writeText(btn.dataset.copy).catch(()=>{});
+    btn.classList.add('is-copied');
+    btn.querySelector('.copy-tag').textContent = t('已复制 ✓','Copied ✓','Đã chép ✓');
+    setTimeout(() => {
+      btn.classList.remove('is-copied');
+      btn.querySelector('.copy-tag').textContent = t('复制','Copy','Chép');
+    }, 1600);
+  }));
+}
+
+/* ==========================================================================
+   3. LIGHTBOX MODAL
+   ========================================================================== */
+function openLightbox(caseId){
+  const found = CASES.find(c => c.id === caseId);
+  if (!found) return;
+  activeCase = found;
+  lbSlide = 0;
+  updateLightbox();
+  $('#lbBackdrop').classList.add('is-open');
+  $('#lbBackdrop').setAttribute('aria-hidden', 'false');
+}
+function closeLightbox(){
+  activeCase = null;
+  $('#lbBackdrop').classList.remove('is-open');
+  $('#lbBackdrop').setAttribute('aria-hidden', 'true');
+}
+function updateLightbox(){
+  if (!activeCase) return;
+  $('#lbCat').textContent = activeCase.cat;
+  $('#lbTitle').textContent = t(activeCase.titleCn, activeCase.titleEn, activeCase.titleVi);
+  $('#lbDesc').textContent = t(activeCase.descCn, activeCase.descEn, activeCase.descVi);
+  $('#lbImg').src = activeCase.gallery[lbSlide];
+  $('#lbThumbs').innerHTML = activeCase.gallery.map((src, i) =>
+    `<button type="button" class="lb-thumb ${i===lbSlide?'is-active':''}" data-si="${i}"><img src="${src}" alt=""></button>`
+  ).join('');
+  $$('#lbThumbs button').forEach(b => b.addEventListener('click', () => { lbSlide = +b.dataset.si; updateLightbox(); }));
+  $('#lbMetrics').innerHTML = activeCase.metrics.map(m =>
+    `<div class="lb-m"><strong>${m.v}</strong><span>${m.l}</span></div>`
+  ).join('');
+  $('#lbLinkWrap').innerHTML = activeCase.link
+    ? `<a class="ov-btn ov-btn--solid" style="width:100%" href="${activeCase.link}" target="_blank" rel="noopener noreferrer"><span>${activeCase.linkLabel}</span><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>`
+    : '';
+}
+
+$('#lbClose').addEventListener('click', closeLightbox);
+$('#lbBackdrop').addEventListener('click', e => { if (e.target === $('#lbBackdrop')) closeLightbox(); });
+$$('[data-case]').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.case)));
+$('#s1MainPlate').addEventListener('click', () => openLightbox($('#s1MainPlate').dataset.case));
+$('#heroBtnPrimary').addEventListener('click', () => jumpTo(3));
+$('#heroBtnSecondary').addEventListener('click', () => jumpTo(4));
+$('#s2JumpCases').addEventListener('click', () => jumpTo(3));
+$('#brandHome').addEventListener('click', () => jumpTo(0));
+$$('#cmdTabs button').forEach(b => b.addEventListener('click', () => { cmdTab = b.dataset.cmd; renderCmdBody(); }));
+$$('#langSwitch button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang;
+  $$('#langSwitch button').forEach(x => x.classList.toggle('is-active', x.dataset.lang === lang));
+  renderAllText();
+}));
+
+/* ==========================================================================
+   4. ARCHITECTURAL VIETNAMESE NON LA LINE-ART (Section 4 Sculptures)
+   ========================================================================== */
+function drawNonLaLine(svg){
+  svg.innerHTML =
+    '<path d="M160 22 L302 184 C256 206, 208 216, 160 216 C112 216, 64 206, 18 184 Z"/>' +
+    '<ellipse cx="160" cy="186" rx="142" ry="24" opacity=".45"/>' +
+    '<path d="M160 22 L112 208 M160 22 L208 208 M160 22 L160 215 M160 22 L66 196 M160 22 L254 196" opacity=".35"/>' +
+    '<path d="M88 104 C132 120, 188 120, 232 104" opacity=".4"/>' +
+    '<path d="M52 145 C118 166, 202 166, 268 145" opacity=".4"/>' +
+    '<path d="M112 206 C126 244, 142 256, 160 256 C178 256, 194 244, 208 206" stroke="#B83A3E" stroke-width="1.8"/>';
+}
+$$('.line-art svg').forEach(drawNonLaLine);
+
+/* ==========================================================================
+   5. OVRA GIANT STRIP-WORD ENGINE & LAYOUT
+   ========================================================================== */
+const secs = $$('.sec'), track = $('#track');
+const words = {};
+function seeded(n){ let s = n*9301+49297; return ()=>((s = (s*9301+49297)%233280)/233280); }
+$$('.giant').forEach(el => {
+  const txt = el.dataset.text;
+  el.innerHTML = '<span class="ghost">'+txt+'</span>';
+  words[el.dataset.k] = { el, t:txt, strips:[] };
+});
+
+let X=1, Y=1, S=1, VH=innerHeight;
+function splitWord(w){
+  const el = w.el, gw = el.querySelector('.ghost').offsetWidth;
+  el.querySelectorAll('.strip').forEach(s=>s.remove());
+  const sw = Math.max(8, 26*S), n = Math.ceil(gw/sw)+1, rnd = seeded(w.t.length*7 + w.t.charCodeAt(0));
+  w.strips = [];
+  for (let i=0;i<n;i++){
+    const s = document.createElement('div'); s.className = 'strip';
+    s.style.left = (i*sw)+'px'; s.style.width = (sw+0.8)+'px';
+    const sp = document.createElement('span'); sp.textContent = w.t; sp.style.left = (-i*sw)+'px';
+    s.appendChild(sp); el.appendChild(s); w.strips.push({ sp, r:rnd() });
+  }
+  if (w.state) setWord(w, w.state);
+}
+function setWord(w, state){
+  w.state = state;
+  w.strips.forEach(s => {
+    s.sp.getAnimations().forEach(a=>a.cancel());
+    s.sp.style.transform = state==='in' ? 'none' : state==='outUp' ? 'translateY(-108%)' : 'translateY(108%)';
+  });
+}
+function animWord(w, to, delay, dir){
+  const up = 'translateY(-108%)', dn = 'translateY(108%)';
+  const from = to==='in' ? (dir>0 ? dn : up) : 'none';
+  const end  = to==='in' ? 'none' : (dir>0 ? up : dn);
+  w.state = to==='in' ? 'in' : (dir>0 ? 'outUp' : 'outDown');
+  w.strips.forEach(s => {
+    s.sp.getAnimations().forEach(a=>a.cancel());
+    s.sp.style.transform = end;
+    if (RM) return;
+    s.sp.animate([{transform:from},{transform:end}], {
+      duration:340, delay: delay + s.r*250,
+      easing: to==='in' ? 'cubic-bezier(.22,.8,.3,1)' : 'cubic-bezier(.6,0,.8,.4)',
+      fill:'backwards'
+    });
+  });
+}
+
+// Responsive Frame Layouts (1440x810 landscape / 390x844 portrait)
+const L = {
+  land:{ W:1440, H:810,
+    w0:[48,438,710], w1:[36,772,820], w2:[42,785,780], w3:[42,788,740], w4:[44,752,920],
+    L1:[1065,248,255,170], L2:[872,448,252,188], L4:[1240,560,260,174], L3:[918,756,338,215],
+    C:[390,565,500,350], B1:[1260,170,220,150], B2:[1380,760,260,180],
+    LA:[965,415,310,252], LB:[1235,280,224,182]
+  },
+  port:{ W:390, H:844,
+    w0:[18,458,348], w1:[14,818,280], w2:[14,820,260], w3:[14,824,250], w4:[14,805,330],
+    L1:[302,174,118,82], L2:[124,242,138,94], L4:[294,316,126,84], L3:[146,374,166,104],
+    C:[195,332,310,206], B1:[340,120,90,65], B2:[355,760,110,80],
+    LA:[290,340,165,134], LB:[195,215,105,86]
+  }
+};
+
+function placeGiant(el, a){
+  const g = el.querySelector('.ghost');
+  el.style.fontSize = '100px'; el.style.left = '0'; el.style.top = '0';
+  const w0 = g.offsetWidth || 400;
+  const fs = 100 * (a[2]*X) / w0;
+  el.style.fontSize = fs+'px';
+  el.style.left = (a[0]*X)+'px';
+  el.style.top = (a[1]*Y - fs*1.02)+'px';
+  el.dataset.fs = fs;
+}
+function placeBox(el, a){
+  const w = a[2]*S, h = a[3]*S;
+  el.style.width = w+'px';
+  el.style.height = h+'px';
+  el.style.left = (a[0]*X - w/2)+'px';
+  el.style.top = (a[1]*Y - h)+'px';
+}
+
+function layout(){
+  VH = innerHeight;
+  const port = innerWidth < 920 || innerWidth/innerHeight < 1.02;
+  const cfg = port ? L.port : L.land;
+  X = innerWidth / cfg.W;
+  Y = VH / cfg.H;
+  S = Math.min(X, Y);
+  secs.forEach(sec => sec.style.height = VH+'px');
+  ['w0','w1','w2','w3','w4'].forEach(k => placeGiant($(`[data-k="${k}"]`), cfg[k]));
+  ['L1','L2','L4','L3','C','B1','B2','LA','LB'].forEach(k => {
+    const el = $(`[data-k="${k}"]`);
+    if (el) placeBox(el, cfg[k]);
+  });
+  $$('.line-art svg').forEach(svg => svg.style.strokeWidth = '1.45px');
+  Object.values(words).forEach(splitWord);
+  renderTrack();
+}
+
+/* ==========================================================================
+   6. OVRA SECTION STEPPING + PARALLAX + CHAPTER RAIL
+   ========================================================================== */
+const N = secs.length;
+let pos = 0, idx = 0, anim = null, introDone = false;
+const DUR = 1350;
+const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+
+function buildRail(){
+  $('#chapterRail').innerHTML =
+    secs.map((_,i) => `<button type="button" class="rail-dot ${i===idx?'is-active':''}" data-goto="${i}" aria-label="Section ${i+1}"></button>`).join('') +
+    `<span class="rail-num" id="railNum">0${idx+1}/0${N}</span>`;
+  $$('#chapterRail .rail-dot').forEach(b => b.addEventListener('click', () => jumpTo(+b.dataset.goto)));
+}
+
+function updateActiveNav(){
+  $$('#topNav button').forEach((b,i) => b.classList.toggle('is-active', i===idx));
+  $$('#chapterRail .rail-dot').forEach((b,i) => b.classList.toggle('is-active', i===idx));
+  const rn = $('#railNum'); if (rn) rn.textContent = `0${idx+1}/0${N}`;
+}
+
+function renderTrack(){
+  track.style.transform = `translate3d(0,${-pos*VH}px,0)`;
+  // Ovra signature: hero suspended plates exit 1.82x faster than the page
+  const p0 = Math.min(1, Math.max(0, pos));
+  ['L1','L2','L3','L4'].forEach(k => {
+    const el = $(`#s0 [data-k="${k}"]`);
+    if (el) el.style.translate = `0 ${-0.82*p0*VH}px`;
+  });
+}
+
+function jumpTo(to){
+  if (!introDone || to < 0 || to >= N || to === idx) return false;
+  const dir = to > idx ? 1 : -1;
+  const from = idx;
+  idx = to;
+  updateActiveNav();
+  const wFrom = words['w'+from], wTo = words['w'+to];
+  if (wFrom) animWord(wFrom, 'out', RM?0:240, dir);
+  if (wTo) animWord(wTo, 'in', RM?0:820, dir);
+  onEnter(to, dir);
+  if (RM){ pos = to; renderTrack(); return true; }
+  const p0 = pos, t0 = performance.now();
+  cancelAnimationFrame(anim);
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / DUR);
+    pos = p0 + (to - p0) * ease(p);
+    renderTrack();
+    if (p < 1) anim = requestAnimationFrame(tick);
+  };
+  anim = requestAnimationFrame(tick);
+  return true;
+}
+
+function onEnter(i, dir){
+  if (i === 1 && !RM && dir > 0){
+    const w = words.w1.el; w.getAnimations().forEach(a=>a.cancel());
+    w.animate([{transform:`translateY(${0.09*VH}px)`},{transform:'none'}], {duration:2000, delay:750, easing:'cubic-bezier(.2,.7,.3,1)', fill:'backwards'});
+  }
+  if (i === 2 && !RM){
+    $$('#s2 .spec-bul').forEach((b,j) => {
+      b.getAnimations().forEach(a=>a.cancel());
+      b.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}], {duration:420, delay:760+j*90, easing:'cubic-bezier(.2,.7,.3,1)', fill:'backwards'});
+    });
+  }
+  if (i === 4){
+    const el = $('#tick');
+    if (!el || RM) return;
+    let cur = 12;
+    const t0 = performance.now() + 300;
+    const tk = now => {
+      const p = Math.min(1, Math.max(0, (now - t0) / 700));
+      el.textContent = Math.round(cur + (4 - cur) * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tk);
+    };
+    el.textContent = cur;
+    requestAnimationFrame(tk);
+  }
+}
+
+// Wheel stepping with smart scroll-inside-card guard
+let lastStep = -1e9;
+const GAP = DUR + 80;
+function canInnerScroll(target, dy){
+  let el = target;
+  while (el && el !== document.body){
+    const style = getComputedStyle(el);
+    if ((style.overflowY === 'auto' || style.overflowY === 'scroll') && el.scrollHeight > el.clientHeight + 2){
+      if (dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 2) return true;
+      if (dy < 0 && el.scrollTop > 2) return true;
+    }
+    el = el.parentElement;
+  }
+  return false;
+}
+addEventListener('wheel', e => {
+  if (activeCase) return;
+  const dy = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canInnerScroll(e.target, dy)) return;
+  e.preventDefault();
+  if (!introDone || Math.abs(dy) < 6) return;
+  const now = performance.now();
+  if (now - lastStep < GAP) return;
+  if (jumpTo(idx + (dy > 0 ? 1 : -1))) lastStep = now;
+}, { passive:false });
+
+addEventListener('keydown', e => {
+  if (activeCase){
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight'){ lbSlide = (lbSlide+1)%activeCase.gallery.length; updateLightbox(); }
+    if (e.key === 'ArrowLeft'){ lbSlide = (lbSlide-1+activeCase.gallery.length)%activeCase.gallery.length; updateLightbox(); }
+    return;
+  }
+  if (['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); jumpTo(idx+1); }
+  if (['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); jumpTo(idx-1); }
+});
+
+let ty = 0, tOn = false;
+addEventListener('touchstart', e => { if (activeCase) return; ty = e.touches[0].clientY; tOn = true; }, { passive:true });
+addEventListener('touchmove', e => {
+  if (!tOn || activeCase) return;
+  const dy = e.touches[0].clientY - ty;
+  if (canInnerScroll(e.target, -dy)) return;
+  if (Math.abs(dy) > 48){ tOn = false; jumpTo(idx + (dy < 0 ? 1 : -1)); }
+}, { passive:true });
+addEventListener('touchend', () => { tOn = false; });
+
+/* ==========================================================================
+   7. OVRA DRAMATIC BASELINE INTRO + LIVE CLOCK + NON LA CURSOR + PARALLAX
+   ========================================================================== */
+function intro(){
+  const w = words.w0, el = w.el;
+  const finLeft = el.offsetLeft, finW = el.querySelector('.ghost').offsetWidth, fs = +el.dataset.fs;
+  const sc = 0.36;
+  const cx = innerWidth/2 - (finLeft + finW*sc/2);
+  el.style.transformOrigin = `0 ${fs*1.02}px`;
+  setWord(w, 'outDown');
+  animWord(w, 'in', 140, 1);
+  el.animate([{transform:`translate(${cx}px,0) scale(${sc})`},{transform:'none'}], {duration:1350, delay:1150, easing:'cubic-bezier(.65,0,.35,1)', fill:'backwards'});
+  $$('.ui0').forEach(e => e.animate([{opacity:0},{opacity:1}], {duration:360, delay:1180, easing:'linear', fill:'backwards'}));
+  $$('#s0 .ui1').forEach(e => e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}], {duration:460, delay:1650, easing:'cubic-bezier(.2,.7,.3,1)', fill:'backwards'}));
+  ['L1','L2','L4','L3'].forEach((k,j) => {
+    const lp = $(`#s0 [data-k="${k}"]`);
+    const r = lp.getBoundingClientRect();
+    lp.animate([{transform:`translateY(${-(r.bottom+50)}px)`},{transform:'none'}], {duration:820, delay:1450+j*170, easing:'cubic-bezier(.33,1,.68,1)', fill:'backwards'});
+  });
+  document.documentElement.classList.add('ready');
+  setTimeout(() => { introDone = true; }, 2550);
+}
+
+// Live Hanoi GMT+7 clock
+function updateClock(){
+  try{
+    const s = new Date().toLocaleTimeString('en-GB', { timeZone:'Asia/Ho_Chi_Minh', hour:'2-digit', minute:'2-digit' });
+    $('#liveClock').textContent = `HANOI ${s} · GMT+7`;
+  }catch{}
+}
+updateClock();
+setInterval(updateClock, 15000);
+
+// Subtle mouse parallax on suspended Nón Lá sculptures & custom Nón Lá cursor
+const canCursor = matchMedia('(hover:hover) and (pointer:fine)').matches && !RM;
+const curEl = $('#nonlaCursor');
+if (canCursor && curEl){
+  document.body.classList.add('has-nonla-cursor');
+  const interSel = 'a, button, [role="button"], .plate--clickable, .case-tile, .contact-chip';
+  addEventListener('pointermove', e => {
+    curEl.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+    if (!curEl.classList.contains('is-visible')) curEl.classList.add('is-visible');
+    curEl.classList.toggle('is-hover', Boolean(e.target?.closest?.(interSel)));
+    // Gentle pendulum sway on Section 4 line-art Nón Lá
+    if (idx === 4){
+      const nx = (e.clientX / innerWidth - .5) * 14;
+      const la = $('[data-k="LA"]'), lb = $('[data-k="LB"]');
+      if (la) la.style.transform = `translate3d(${nx}px,0,0) rotate(${nx*0.18}deg)`;
+      if (lb) lb.style.transform = `translate3d(${-nx*0.7}px,0,0) rotate(${-nx*0.14}deg)`;
+    }
+  }, { passive:true });
+  addEventListener('pointerdown', () => curEl.classList.add('is-down'), { passive:true });
+  addEventListener('pointerup', () => curEl.classList.remove('is-down'), { passive:true });
+  document.addEventListener('mouseleave', () => curEl.classList.remove('is-visible','is-hover','is-down'));
+}
+
+// Init
+renderAllText();
+buildRail();
+let rz;
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 90); });
+Promise.all([document.fonts.ready]).then(() => {
+  layout();
+  ['w1','w2','w3','w4'].forEach(k => setWord(words[k], 'outDown'));
+  setWord(words.w0, 'in');
+  if (RM){ document.documentElement.classList.add('ready'); introDone = true; return; }
+  intro();
+});
+setTimeout(() => { document.documentElement.classList.add('ready'); introDone = true; }, 4500);
+
+window.__dossier = { jumpTo, openLightbox, setLang: l => { lang = l; renderAllText(); }, get idx(){ return idx; } };
+})();
+</script>
+</body>
+</html>
