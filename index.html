@@ -1311,79 +1311,7 @@ body.has-nonla-cursor, body.has-nonla-cursor *{cursor:none !important}
 /* Intro guard */
 html:not(.ready) .intro-hide{opacity:0}
 
-/* ==========================================================================
-   Responsive Portrait / Mobile (<= 920px)
-   ========================================================================== */
-@media (max-width:920px){
-  .top-bar{
-    padding:0 16px;
-    height:56px;
-    background:linear-gradient(to bottom, var(--bg) 72%, rgba(246,241,236,0));
-  }
-  .top-nav{display:none}
-  .live-pill{display:none}
-  .chapter-rail{
-    right:auto;
-    top:auto;
-    left:50%;
-    bottom:12px;
-    transform:translateX(-50%);
-    flex-direction:row;
-    gap:7px;
-    padding:6px 12px;
-    border-radius:999px;
-    background:rgba(246,241,236,.88);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
-    border:1px solid var(--hair);
-  }
-  .rail-dot{width:8px;height:8px}
-  .rail-dot.is-active{width:22px;height:8px}
-  .rail-num{margin-top:0;margin-left:4px;font-size:10px}
-
-  .hero-kicker{left:18px;top:64px;font-size:10px}
-  .hero-stat-big{left:18px;top:58%;width:auto;font-size:26px}
-  .hero-copy{left:18px;top:68%;width:calc(100% - 36px);font-size:13.5px;line-height:1.52}
-  .hero-actions{left:18px;top:82%;gap:10px}
-  .scroll-cue{display:none}
-
-  .s1-panel{left:18px;top:41%;width:calc(100% - 36px);max-width:none}
-  .s1-headline{font-size:21px;margin-bottom:8px}
-  .s1-copy{font-size:12.5px;line-height:1.5;margin-bottom:10px}
-  .brand-tabs{gap:5px;margin-bottom:10px}
-  .brand-tab{padding:5px 11px;font-size:11px}
-  .brand-stage-card{padding:12px 14px}
-  .bm-item strong{font-size:15px}
-
-  .s2-left{left:18px;top:64px;width:calc(100% - 36px);max-width:none}
-  .s2-intro{font-size:13px;margin-bottom:12px}
-  .s2-specs-head{margin:14px 0 10px}
-  .specs-grid{grid-template-columns:repeat(2,1fr);gap:10px 12px}
-  .spec-bul strong{font-size:12px}
-  .spec-bul span{font-size:11px}
-  .cmd-plate{left:18px;right:18px;top:55%;width:auto;height:36%;max-height:none}
-  .cmd-plate::before,.cmd-plate::after{display:none}
-  .cmd-card{padding:14px}
-  .tools-grid{grid-template-columns:repeat(2,1fr)}
-
-  .s3-grid{left:18px;right:18px;top:64px;bottom:52px;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:12px}
-  .role-sheet{padding:14px}
-  .role-head h3{font-size:15px}
-  .case-deck{grid-template-columns:repeat(2,1fr);gap:8px}
-
-  .s4-left{left:18px;top:12%;width:calc(100% - 36px)}
-  .s4-head{font-size:26px}
-  .s4-sub{font-size:13px;margin-bottom:14px}
-  .contact-grid{grid-template-columns:1fr;gap:8px}
-  .line-art{opacity:.22}
-
-  .lb-backdrop{padding:12px}
-  .lb-modal{grid-template-columns:1fr;max-height:92vh}
-  .lb-media{padding:14px}
-  .lb-stage{min-height:190px;max-height:34vh}
-  .lb-info{padding:18px}
-  .lb-title{font-size:19px}
-}
+/* Mobile responsive layout is defined at the end of <style> for full cascade authority */
 @media (hover:none),(pointer:coarse){.nonla-cursor{display:none !important}}
 @media (prefers-reduced-motion:reduce){
   html:not(.ready) .intro-hide{opacity:1}
@@ -1954,6 +1882,365 @@ html:not(.ready) .intro-hide{opacity:0}
 .lb-modal{
   border-radius:4px !important;
   border:1px solid rgba(14,14,14,.14);
+}
+
+/* ==========================================================================
+   MOBILE / PORTRAIT EDITORIAL NATIVE-SCROLL LAYOUT (<= 920px)
+   Unlocks smooth native vertical scrolling so zero content is ever clipped
+   ========================================================================== */
+@media (max-width:920px){
+  html,body{
+    height:auto !important;
+    min-height:100%;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    -webkit-overflow-scrolling:touch;
+  }
+  #stage{
+    position:relative !important;
+    inset:auto !important;
+    overflow:visible !important;
+    height:auto !important;
+  }
+  #track{
+    position:relative !important;
+    transform:none !important;
+    height:auto !important;
+  }
+  .sec{
+    position:relative !important;
+    height:auto !important;
+    min-height:auto !important;
+    overflow:visible !important;
+    padding:76px 18px 44px !important;
+    border-bottom:1px solid var(--hair);
+  }
+  .sec:last-child{
+    border-bottom:0;
+    padding-bottom:96px !important;
+  }
+
+  /* Sticky Frosted Liquid Glass Header */
+  .top-bar{
+    padding:0 16px;
+    height:56px;
+    background:rgba(244,244,242,.86);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-bottom:1px solid var(--hair);
+  }
+  .top-nav,.live-pill,.scroll-cue{display:none !important}
+  .lang-switch{padding:2px}
+  .lang-switch button{padding:4px 9px;font-size:11px}
+
+  /* Bottom Floating Chapter Pill */
+  .chapter-rail{
+    right:auto;
+    top:auto;
+    left:50%;
+    bottom:14px;
+    transform:translateX(-50%);
+    flex-direction:row;
+    gap:7px;
+    padding:7px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid rgba(14,14,14,.11);
+    box-shadow:0 8px 24px rgba(14,14,14,.10);
+  }
+  .rail-dot{width:7px;height:7px}
+  .rail-dot.is-active{width:22px;height:7px}
+  .rail-num{margin-top:0;margin-left:5px;font-size:10px}
+
+  /* Reset giant watermarks to clean in-flow display typography */
+  .giant{
+    position:static !important;
+    left:auto !important;
+    top:auto !important;
+    width:auto !important;
+    transform:none !important;
+    white-space:normal !important;
+    line-height:.96 !important;
+  }
+  .giant .strip{display:none !important}
+  .giant .ghost{visibility:visible !important}
+
+  /* Reset all hanging plates to crisp framed cards without colliding cords */
+  .plate::before,.plate::after{display:none !important}
+  .plate--blur{display:none !important}
+
+  /* SECTION 0 — HERO (Crisp Swiss 2x2 gallery grid + display title + CTAs) */
+  #s0{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding-top:72px !important;
+  }
+  .hero-kicker{
+    grid-column:1 / -1;
+    position:static !important;
+    margin-bottom:4px;
+    font-size:11px;
+  }
+  #s0 .plate{
+    position:relative !important;
+    left:auto !important;
+    top:auto !important;
+    width:100% !important;
+    height:auto !important;
+    aspect-ratio:16 / 10;
+    translate:none !important;
+    transform:none !important;
+  }
+  #s0 .plate-meta{
+    padding:5px 7px;
+    font-size:10px;
+    bottom:6px;left:6px;right:6px;
+  }
+  #s0 .plate-meta span{display:none}
+  #s0 .giant{
+    grid-column:1 / -1;
+    font-size:clamp(54px, 16.5vw, 76px) !important;
+    margin:10px 0 4px;
+    letter-spacing:-.055em;
+  }
+  .hero-stat-big{
+    grid-column:1 / -1;
+    position:static !important;
+    width:auto !important;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:2px;
+  }
+  .hero-stat-big strong{font-size:28px !important}
+  .hero-stat-big span{font-size:12px;margin-top:0}
+  .hero-copy{
+    grid-column:1 / -1;
+    position:static !important;
+    width:auto !important;
+    font-size:13.5px;
+    line-height:1.6;
+    margin-bottom:8px;
+  }
+  .hero-actions{
+    grid-column:1 / -1;
+    position:static !important;
+    display:grid !important;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  .hero-actions .ov-btn{
+    width:100%;
+    height:44px;
+    padding:0 14px;
+    font-size:13.5px;
+  }
+
+  /* SECTION 1 — BRAND SPOTLIGHT */
+  #s1{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  #s1MainPlate{
+    position:relative !important;
+    left:auto !important;
+    top:auto !important;
+    width:100% !important;
+    height:auto !important;
+    aspect-ratio:16 / 10;
+    order:2;
+  }
+  .s1-panel{
+    position:static !important;
+    width:auto !important;
+    max-width:none !important;
+    order:1;
+  }
+  .s1-headline{font-size:23px;line-height:1.25;margin-bottom:8px}
+  .s1-copy{font-size:13px;line-height:1.58;margin-bottom:12px}
+  .brand-tabs{
+    gap:6px;
+    margin-bottom:12px;
+    flex-wrap:wrap;
+  }
+  .brand-tab{padding:6px 11px;font-size:11.5px;white-space:nowrap}
+  .brand-stage-card{padding:14px}
+  .brand-metrics-row{
+    display:grid !important;
+    grid-template-columns:repeat(3, 1fr);
+  }
+  .bm-item{padding-right:8px}
+  .bm-item + .bm-item{padding-left:10px}
+  .bm-item strong{font-size:17px !important}
+  .bm-item > span{font-size:10.5px}
+  #s1 .giant{
+    order:3;
+    font-size:clamp(44px, 14vw, 64px) !important;
+    opacity:.08 !important;
+    margin-top:4px;
+  }
+
+  /* SECTION 2 — SYSTEMS & FULL-HEIGHT COMMAND PLATE */
+  #s2{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .s2-left{
+    position:static !important;
+    width:auto !important;
+    max-width:none !important;
+  }
+  .s2-intro{font-size:14px;line-height:1.6;margin-bottom:14px}
+  .s2-specs-head{margin:16px 0 10px}
+  .specs-grid{grid-template-columns:repeat(2,1fr);gap:12px 14px}
+  .spec-bul strong{font-size:12.5px}
+  .spec-bul span{font-size:11.5px;line-height:1.45}
+  .cmd-plate{
+    position:static !important;
+    width:100% !important;
+    height:auto !important;
+    max-height:none !important;
+  }
+  .cmd-plate::before,.cmd-plate::after{display:none !important}
+  .cmd-card{
+    padding:16px;
+    height:auto !important;
+  }
+  .cmd-head{
+    justify-content:flex-start;
+    margin-bottom:14px;
+  }
+  .cmd-head > span{display:none !important}
+  .cmd-tabs{
+    width:100%;
+    display:grid !important;
+    grid-template-columns:1fr 1fr;
+  }
+  .cmd-tab{
+    white-space:nowrap !important;
+    font-size:12px !important;
+    padding:8px 10px !important;
+    text-align:center;
+  }
+  .cmd-body{overflow:visible !important}
+  .cmd-proof{margin-top:12px}
+  .tools-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .lang-rings{gap:8px}
+  .lang-ring-card{padding:10px 4px}
+  .ring-label{font-size:10px}
+  #s2 .giant{
+    font-size:clamp(44px, 14vw, 64px) !important;
+    opacity:.06 !important;
+  }
+
+  /* SECTION 3 — COMPLETE RESUME DOSSIER & FULL 8-CARD CASE DECK */
+  #s3{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .s3-grid{
+    position:static !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:28px !important;
+  }
+  .dossier-col{
+    overflow:visible !important;
+    height:auto !important;
+  }
+  .role-pills{
+    display:grid !important;
+    grid-template-columns:1fr 1fr;
+    gap:6px !important;
+    margin-bottom:12px !important;
+  }
+  .role-pill{
+    font-size:11.5px !important;
+    padding:7px 8px !important;
+    text-align:center;
+    white-space:nowrap;
+  }
+  .role-sheet{
+    padding:16px !important;
+    overflow:visible !important;
+    max-height:none !important;
+  }
+  .role-head{flex-direction:column;gap:4px}
+  .role-head h3{font-size:16px}
+  .role-meta-right{text-align:left !important}
+  .role-bullets li{font-size:12.5px;line-height:1.58}
+  .dnd-hint,.case-grip{display:none !important}
+  .case-filters{
+    flex-wrap:wrap;
+    gap:6px !important;
+    margin-bottom:12px !important;
+  }
+  .case-filter{font-size:11.5px !important;padding:6px 11px !important}
+  .case-deck{
+    grid-template-columns:repeat(2,1fr) !important;
+    gap:10px !important;
+    overflow:visible !important;
+    max-height:none !important;
+    padding-right:0 !important;
+  }
+  .case-tile-body{padding:9px 10px 11px}
+  .case-tile-body strong{font-size:12px;line-height:1.35}
+  .case-tile-body span{font-size:10.5px;line-height:1.35}
+  .case-badge{font-size:9.5px;padding:3px 6px}
+  #s3 .giant{
+    font-size:clamp(44px, 14vw, 64px) !important;
+    opacity:.07 !important;
+  }
+
+  /* SECTION 4 — CONNECT (Clean, zero overlap) */
+  #s4{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .s4-left{
+    position:static !important;
+    width:auto !important;
+    max-width:none !important;
+  }
+  .s4-head{font-size:27px;line-height:1.22}
+  .s4-sub{font-size:13px;line-height:1.58;margin-bottom:14px}
+  .contact-grid{grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+  .s4-links{
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:8px !important;
+  }
+  .s4-links .ov-btn,.s4-links .anim-btn{
+    width:100%;
+    height:44px;
+    padding:0 10px;
+    font-size:12.5px;
+    justify-content:center;
+  }
+  .line-art{display:none !important}
+  #s4 .giant{
+    font-size:clamp(48px, 15vw, 72px) !important;
+    margin-top:8px;
+  }
+
+  /* LIGHTBOX ON MOBILE */
+  .lb-backdrop{padding:12px;align-items:flex-end}
+  .lb-modal{
+    grid-template-columns:1fr;
+    max-height:88vh;
+    overflow-y:auto;
+  }
+  .lb-media{padding:12px}
+  .lb-stage{min-height:180px;max-height:34vh}
+  .lb-info{padding:16px}
+  .lb-title{font-size:18px}
 }
 </style>
 </head>
@@ -2923,10 +3210,15 @@ function renderCases(useFlip = false){
 function bindCaseDeckInteractions(){
   const deck = $('#caseDeck');
   if (!deck) return;
+  const isTouchMode = innerWidth <= 920 || matchMedia('(pointer:coarse)').matches;
   deck.querySelectorAll('.case-tile').forEach(tile => {
     tile.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(tile.dataset.openCase); }
     });
+    if (isTouchMode){
+      tile.addEventListener('click', () => openLightbox(tile.dataset.openCase));
+      return;
+    }
     tile.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
       let originX = e.clientX, originY = e.clientY;
@@ -3180,8 +3472,23 @@ function placeBox(el, a){
 }
 
 function layout(){
+  const isMobileFlow = () => innerWidth <= 920;
   VH = innerHeight;
-  const port = innerWidth < 920 || innerWidth/innerHeight < 1.02;
+  if (isMobileFlow()){
+    secs.forEach(sec => sec.style.height = '');
+    ['w0','w1','w2','w3','w4'].forEach(k => {
+      const el = $(`[data-k="${k}"]`);
+      if (el){ el.style.fontSize=''; el.style.left=''; el.style.top=''; el.style.transform=''; }
+    });
+    ['L1','L2','L4','L3','C','B1','B2','LA','LB'].forEach(k => {
+      const el = $(`[data-k="${k}"]`);
+      if (el){ el.style.width=''; el.style.height=''; el.style.left=''; el.style.top=''; el.style.translate=''; el.style.transform=''; }
+    });
+    track.style.transform = '';
+    requestAnimationFrame(syncAllSpringPills);
+    return;
+  }
+  const port = innerWidth/innerHeight < 1.02;
   const cfg = port ? L.port : L.land;
   X = innerWidth / cfg.W;
   Y = VH / cfg.H;
@@ -3223,6 +3530,7 @@ function updateActiveNav(){
 }
 
 function renderTrack(){
+  if (innerWidth <= 920) return;
   track.style.transform = `translate3d(0,${-pos*VH}px,0)`;
   // Ovra signature: hero suspended plates exit 1.82x faster than the page
   const p0 = Math.min(1, Math.max(0, pos));
@@ -3233,7 +3541,14 @@ function renderTrack(){
 }
 
 function jumpTo(to){
-  if (!introDone || to < 0 || to >= N || to === idx) return false;
+  if (to < 0 || to >= N) return false;
+  if (innerWidth <= 920){
+    idx = to;
+    updateActiveNav();
+    secs[to]?.scrollIntoView({ behavior:'smooth', block:'start' });
+    return true;
+  }
+  if (!introDone || to === idx) return false;
   const dir = to > idx ? 1 : -1;
   const from = idx;
   idx = to;
@@ -3284,6 +3599,21 @@ function onEnter(i, dir){
   }
 }
 
+// Mobile native scroll sync for bottom chapter pill + top progress bar
+addEventListener('scroll', () => {
+  if (innerWidth > 920) return;
+  const mid = innerHeight * 0.35;
+  let activeI = 0;
+  secs.forEach((sec, i) => {
+    const r = sec.getBoundingClientRect();
+    if (r.top <= mid) activeI = i;
+  });
+  if (activeI !== idx){
+    idx = activeI;
+    updateActiveNav();
+  }
+}, { passive:true });
+
 // Wheel stepping with smart scroll-inside-card guard
 let lastStep = -1e9;
 const GAP = DUR + 80;
@@ -3300,7 +3630,7 @@ function canInnerScroll(target, dy){
   return false;
 }
 addEventListener('wheel', e => {
-  if (activeCase) return;
+  if (activeCase || innerWidth <= 920) return;
   const dy = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
   if (canInnerScroll(e.target, dy)) return;
   e.preventDefault();
@@ -3317,14 +3647,15 @@ addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft'){ lbSlide = (lbSlide-1+activeCase.gallery.length)%activeCase.gallery.length; updateLightbox(); }
     return;
   }
+  if (innerWidth <= 920) return;
   if (['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); jumpTo(idx+1); }
   if (['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); jumpTo(idx-1); }
 });
 
 let ty = 0, tOn = false;
-addEventListener('touchstart', e => { if (activeCase) return; ty = e.touches[0].clientY; tOn = true; }, { passive:true });
+addEventListener('touchstart', e => { if (activeCase || innerWidth <= 920) return; ty = e.touches[0].clientY; tOn = true; }, { passive:true });
 addEventListener('touchmove', e => {
-  if (!tOn || activeCase) return;
+  if (!tOn || activeCase || innerWidth <= 920) return;
   const dy = e.touches[0].clientY - ty;
   if (canInnerScroll(e.target, -dy)) return;
   if (Math.abs(dy) > 48){ tOn = false; jumpTo(idx + (dy < 0 ? 1 : -1)); }
@@ -3335,6 +3666,14 @@ addEventListener('touchend', () => { tOn = false; });
    7. OVRA DRAMATIC BASELINE INTRO + LIVE CLOCK + NON LA CURSOR + PARALLAX
    ========================================================================== */
 function intro(){
+  if (innerWidth <= 920){
+    document.documentElement.classList.add('ready');
+    introDone = true;
+    const hs = $('.hero-stat-big strong');
+    if (hs) renderNumberFlow(hs, '2.4×', true);
+    requestAnimationFrame(syncAllSpringPills);
+    return;
+  }
   const w = words.w0, el = w.el;
   const finLeft = el.offsetLeft, finW = el.querySelector('.ghost').offsetWidth, fs = +el.dataset.fs;
   const sc = 0.36;
