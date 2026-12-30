@@ -1969,7 +1969,7 @@ html:not(.ready) .intro-hide{opacity:0}
   #s0{
     display:flex;
     flex-direction:column;
-    padding-top:360px !important;
+    padding-top:372px !important;
   }
   .hero-kicker{
     position:absolute !important;
@@ -1978,32 +1978,32 @@ html:not(.ready) .intro-hide{opacity:0}
     font-size:10.5px;
     z-index:6;
   }
-  /* 4 Staggered Hanging Plates on real steel cords inside top 350px gallery stage */
+  /* 4 Asymmetrical Museum-Matted Gallery Plates inside top stage */
   #s0 [data-k="L1"]{
     position:absolute !important;
     left:56% !important;
-    top:92px !important;
+    top:108px !important;
     width:40% !important;
     height:92px !important;
   }
   #s0 [data-k="L2"]{
     position:absolute !important;
     left:5% !important;
-    top:116px !important;
+    top:122px !important;
     width:46% !important;
     height:108px !important;
   }
   #s0 [data-k="L3"]{
     position:absolute !important;
     left:52% !important;
-    top:206px !important;
+    top:220px !important;
     width:44% !important;
     height:98px !important;
   }
   #s0 [data-k="L4"]{
     position:absolute !important;
     left:8% !important;
-    top:236px !important;
+    top:248px !important;
     width:42% !important;
     height:100px !important;
   }
@@ -2247,15 +2247,178 @@ html:not(.ready) .intro-hide{opacity:0}
   .lb-info{padding:16px}
   .lb-title{font-size:18px}
 }
+
+/* ==========================================================================
+   MODERN ART CONTEMPORARY GALLERY + 60FPS PERFORMANCE LAYER
+   (MoMA / Tate Modern archival passe-partout frames, zero hanging strings,
+    zero blur-orb GPU bottlenecks, crisp architectural geometry)
+   ========================================================================== */
+body::after{display:none !important}
+.modern-art-bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  color:#0E0E0E;
+  opacity:.065;
+}
+.modern-art-bg svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* Remove ALL hanging strings & clothespin dots everywhere */
+.plate::before,
+.plate::after,
+.cmd-plate::before,
+.cmd-plate::after,
+.line-art::before{
+  display:none !important;
+  content:none !important;
+}
+
+/* Archival Passe-Partout Museum Matting on Gallery Plates */
+.plate{
+  border-radius:1px !important;
+}
+.plate-frame{
+  padding:7px !important;
+  background:#FFFFFF !important;
+  border-radius:1px !important;
+  border:1px solid rgba(14,14,14,.11) !important;
+  box-shadow:0 16px 38px rgba(14,14,14,.075), 0 1px 3px rgba(14,14,14,.04) !important;
+  transition:transform .38s cubic-bezier(.22,1,.36,1), box-shadow .38s cubic-bezier(.22,1,.36,1), border-color .25s ease !important;
+}
+.plate-frame img{
+  border-radius:0 !important;
+}
+.plate--clickable:hover .plate-frame{
+  transform:translate3d(0,-5px,0) !important;
+  border-color:rgba(14,14,14,.38) !important;
+  box-shadow:0 24px 48px rgba(14,14,14,.12), 0 2px 6px rgba(14,14,14,.05) !important;
+}
+.plate--blur .plate-frame{
+  padding:5px !important;
+  background:rgba(255,255,255,.72) !important;
+  box-shadow:none !important;
+}
+/* Curatorial Museum Catalog Plate Labels (PL. 01 - PL. 04) */
+.plate[data-k="L1"]::before,
+.plate[data-k="L2"]::before,
+.plate[data-k="L3"]::before,
+.plate[data-k="L4"]::before,
+.plate[data-k="C"]::before{
+  display:block !important;
+  position:absolute !important;
+  top:-17px !important;
+  bottom:auto !important;
+  left:0 !important;
+  width:auto !important;
+  height:auto !important;
+  transform:none !important;
+  background:none !important;
+  font-family:var(--tight);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.18em;
+  color:rgba(14,14,14,.42);
+  pointer-events:none;
+}
+.plate[data-k="L1"]::before{content:'PL. 01 / HANOI' !important}
+.plate[data-k="L2"]::before{content:'PL. 02 / FIELD' !important}
+.plate[data-k="L3"]::before{content:'PL. 03 / SKYLINE' !important}
+.plate[data-k="L4"]::before{content:'PL. 04 / 3D IP' !important}
+.plate[data-k="C"]::before{content:'EXHIBITION · FEATURED CASE' !important}
+
+.plate-meta{
+  left:12px !important;
+  right:12px !important;
+  bottom:12px !important;
+  border-radius:1px !important;
+  background:rgba(14,14,14,.88) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+/* 60fps Optimization: Strip expensive per-frame conic mask & inner backdrop-filters */
+.cmd-card::before{
+  animation:none !important;
+  background:none !important;
+  display:none !important;
+}
+.cmd-card{
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:0 24px 56px rgba(14,14,14,.18) !important;
+}
+.brand-stage-card,
+.role-sheet,
+.contact-chip{
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  background:#FFFFFF !important;
+}
+.case-tile{
+  background:#FFFFFF !important;
+}
+.case-grip{
+  backdrop-filter:none !important;
+  background:#FFFFFF !important;
+}
+/* Keep lightweight Liquid Glass strictly on fixed top chrome */
+.top-nav, .lang-switch, .live-pill{
+  backdrop-filter:blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%) !important;
+}
+
+/* Modern Art Sculptural Blueprint Framing for Section 4 Vietnamese Nón Lá */
+.line-art{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.line-art::after{
+  content:'';
+  position:absolute;
+  inset:6%;
+  border-radius:50%;
+  border:1px dashed rgba(14,14,14,.13);
+  pointer-events:none;
+}
+@media (max-width:920px){
+  .plate-frame{padding:5px !important}
+  .plate[data-k="L1"]::before,
+  .plate[data-k="L2"]::before,
+  .plate[data-k="L3"]::before,
+  .plate[data-k="L4"]::before,
+  .plate[data-k="C"]::before{
+    font-size:8px;
+    top:-14px !important;
+  }
+  .top-bar, .chapter-rail{
+    backdrop-filter:blur(10px) !important;
+    -webkit-backdrop-filter:blur(10px) !important;
+  }
+  #s4 [data-k="LA"], #s4 [data-k="LB"]{
+    animation:none !important;
+  }
+}
 </style>
 </head>
 <body>
 
-<!-- 6. React Bits — Low-speed Warm Editorial Ambient Canvas -->
-<div class="ambient-bg" aria-hidden="true">
-  <div class="ambient-orb ambient-orb--1"></div>
-  <div class="ambient-orb ambient-orb--2"></div>
-  <div class="ambient-orb ambient-orb--3"></div>
+<!-- Modern Art Architectural Geometry Backdrop (0 blur, pure 60fps vector hairlines) -->
+<div class="modern-art-bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+    <circle cx="1120" cy="240" r="340" stroke="currentColor" stroke-width="0.75"/>
+    <circle cx="1120" cy="240" r="210" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 6"/>
+    <circle cx="220" cy="760" r="260" stroke="currentColor" stroke-width="0.75"/>
+    <line x1="0" y1="240" x2="1440" y2="240" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="1120" y1="0" x2="1120" y2="900" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="220" y1="0" x2="220" y2="900" stroke="currentColor" stroke-width="0.5"/>
+    <path d="M1112 240H1128M1120 232V248" stroke="currentColor" stroke-width="1"/>
+    <path d="M212 760H228M220 752V768" stroke="currentColor" stroke-width="1"/>
+  </svg>
 </div>
 
 <!-- 7. Magic UI — Top Chapter Shimmer Progress Beam -->
@@ -3050,8 +3213,8 @@ function revealHeadline(el){
   if (!el || RM) return;
   el.getAnimations().forEach(a => a.cancel());
   el.animate(
-    [{opacity:0, transform:'translateY(16px)', filter:'blur(4px)'}, {opacity:1, transform:'none', filter:'blur(0px)'}],
-    {duration:680, delay:220, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}
+    [{opacity:0, transform:'translate3d(0,14px,0)'}, {opacity:1, transform:'none'}],
+    {duration:520, delay:120, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}
   );
 }
 
@@ -3517,7 +3680,7 @@ function layout(){
    ========================================================================== */
 const N = secs.length;
 let pos = 0, idx = 0, anim = null, introDone = false;
-const DUR = 1280;
+const DUR = 780;
 // 8. Bézier Easing — tuned editorial start/deceleration curve (0.22, 1, 0.36, 1)
 const ease = bezierEasing(0.22, 1, 0.36, 1);
 
@@ -3606,38 +3769,35 @@ function onEnter(i, dir){
   }
 }
 
-// Mobile native scroll: Ovra hanging-plate parallax + strip-word reveals + chapter pill sync
+// Mobile native scroll: rAF-throttled 60fps parallax + strip-word reveals + chapter pill sync
 const mobileRevealed = new Set([0]);
+let scrollRaf = 0;
 addEventListener('scroll', () => {
-  if (innerWidth > 920) return;
-  const sy = scrollY;
-  // Ovra signature parallax on Hero suspended plates
-  const p0 = Math.min(1, Math.max(0, sy / Math.max(420, innerHeight * 0.75)));
-  ['L1','L2','L3','L4'].forEach((k, ji) => {
-    const el = $(`#s0 [data-k="${k}"]`);
-    if (el) el.style.translate = `0 ${-(0.26 + ji*0.08) * p0 * 180}px`;
-  });
-  const mid = innerHeight * 0.42;
-  let activeI = 0;
-  secs.forEach((sec, i) => {
-    const r = sec.getBoundingClientRect();
-    if (r.top <= mid) activeI = i;
-    if (r.top < innerHeight * 0.82 && !mobileRevealed.has(i)){
-      mobileRevealed.add(i);
-      const w = words['w'+i];
-      if (w && !RM) animWord(w, 'in', 80, 1);
-      onEnter(i, 1);
+  if (innerWidth > 920 || scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = 0;
+    const mid = innerHeight * 0.42;
+    let activeI = 0;
+    secs.forEach((sec, i) => {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= mid) activeI = i;
+      if (r.top < innerHeight * 0.85 && !mobileRevealed.has(i)){
+        mobileRevealed.add(i);
+        const w = words['w'+i];
+        if (w && !RM) animWord(w, 'in', 40, 1);
+        onEnter(i, 1);
+      }
+    });
+    if (activeI !== idx){
+      idx = activeI;
+      updateActiveNav();
     }
   });
-  if (activeI !== idx){
-    idx = activeI;
-    updateActiveNav();
-  }
 }, { passive:true });
 
 // Wheel stepping with smart scroll-inside-card guard
 let lastStep = -1e9;
-const GAP = DUR + 80;
+const GAP = 680;
 function canInnerScroll(target, dy){
   let el = target;
   while (el && el !== document.body){
@@ -3684,50 +3844,49 @@ addEventListener('touchmove', e => {
 addEventListener('touchend', () => { tOn = false; });
 
 /* ==========================================================================
-   7. OVRA DRAMATIC BASELINE INTRO + LIVE CLOCK + NON LA CURSOR + PARALLAX
+   7. MODERN ART GALLERY INTRO + LIVE CLOCK + NON LA CURSOR + PARALLAX
    ========================================================================== */
 function intro(){
   if (innerWidth <= 920){
     const w = words.w0;
     setWord(w, 'outDown');
-    animWord(w, 'in', 140, 1);
+    animWord(w, 'in', 80, 1);
     ['L1','L2','L4','L3'].forEach((k,j) => {
       const lp = $(`#s0 [data-k="${k}"]`);
-      if (lp) lp.animate([{transform:'translateY(-380px)'},{transform:'none'}], {duration:840, delay:180+j*120, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+      if (lp) lp.animate([{opacity:0,transform:'translate3d(0,22px,0) scale(.97)'},{opacity:1,transform:'none'}], {duration:640, delay:100+j*90, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
     });
-    $$('.ui0').forEach(e => e.animate([{opacity:0},{opacity:1}], {duration:400, delay:180, easing:'linear', fill:'backwards'}));
-    $$('#s0 .ui1').forEach(e => e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}], {duration:520, delay:480, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}));
+    $$('.ui0').forEach(e => e.animate([{opacity:0},{opacity:1}], {duration:360, delay:80, easing:'linear', fill:'backwards'}));
+    $$('#s0 .ui1').forEach(e => e.animate([{opacity:0,transform:'translate3d(0,12px,0)'},{opacity:1,transform:'none'}], {duration:460, delay:340, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}));
     document.documentElement.classList.add('ready');
     introDone = true;
     setTimeout(() => {
       const hs = $('.hero-stat-big strong');
       if (hs) renderNumberFlow(hs, '2.4×', true);
       syncAllSpringPills();
-    }, 560);
+    }, 420);
     return;
   }
   const w = words.w0, el = w.el;
   const finLeft = el.offsetLeft, finW = el.querySelector('.ghost').offsetWidth, fs = +el.dataset.fs;
-  const sc = 0.36;
+  const sc = 0.42;
   const cx = innerWidth/2 - (finLeft + finW*sc/2);
   el.style.transformOrigin = `0 ${fs*1.02}px`;
   setWord(w, 'outDown');
-  animWord(w, 'in', 140, 1);
-  el.animate([{transform:`translate(${cx}px,0) scale(${sc})`},{transform:'none'}], {duration:1350, delay:1150, easing:'cubic-bezier(.65,0,.35,1)', fill:'backwards'});
-  $$('.ui0').forEach(e => e.animate([{opacity:0},{opacity:1}], {duration:360, delay:1180, easing:'linear', fill:'backwards'}));
-  $$('#s0 .ui1').forEach(e => e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}], {duration:460, delay:1650, easing:'cubic-bezier(.2,.7,.3,1)', fill:'backwards'}));
+  animWord(w, 'in', 80, 1);
+  el.animate([{transform:`translate(${cx}px,0) scale(${sc})`},{transform:'none'}], {duration:920, delay:620, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
+  $$('.ui0').forEach(e => e.animate([{opacity:0},{opacity:1}], {duration:320, delay:680, easing:'linear', fill:'backwards'}));
+  $$('#s0 .ui1').forEach(e => e.animate([{opacity:0,transform:'translate3d(0,12px,0)'},{opacity:1,transform:'none'}], {duration:420, delay:960, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}));
   ['L1','L2','L4','L3'].forEach((k,j) => {
     const lp = $(`#s0 [data-k="${k}"]`);
-    const r = lp.getBoundingClientRect();
-    lp.animate([{transform:`translateY(${-(r.bottom+50)}px)`},{transform:'none'}], {duration:820, delay:1450+j*170, easing:'cubic-bezier(.33,1,.68,1)', fill:'backwards'});
+    if (lp) lp.animate([{opacity:0,transform:'translate3d(0,28px,0) scale(.97)'},{opacity:1,transform:'none'}], {duration:680, delay:820+j*110, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'});
   });
   document.documentElement.classList.add('ready');
   setTimeout(() => {
     const hs = $('.hero-stat-big strong');
     if (hs) renderNumberFlow(hs, '2.4×', true);
     syncAllSpringPills();
-  }, 1720);
-  setTimeout(() => { introDone = true; }, 2550);
+  }, 1050);
+  setTimeout(() => { introDone = true; }, 1450);
 }
 
 // Live Hanoi GMT+7 clock
